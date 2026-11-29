@@ -47,6 +47,8 @@ async function renderDailyTrendsPage(app: WebApp) {
                   "@id": "https://bestofjs.org/#organization",
                   name: "Best of JS",
                   url: "https://bestofjs.org",
+                  description:
+                    "Open-source project that helps developers find the best tools for web development, by curating JavaScript and web-platform projects and tracking their GitHub trends.",
                   logo: "https://bestofjs.org/logo.png",
                   sameAs: ["https://github.com/bestofjs"],
                 },
