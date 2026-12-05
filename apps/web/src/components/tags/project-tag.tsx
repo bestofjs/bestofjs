@@ -3,7 +3,6 @@
 import NextLink from "next/link";
 
 import { LinkPendingOverlay } from "@/components/core/link-pending";
-import { badgeVariants } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 import { ProjectTagHoverCard } from "./project-tag-hover-card";
@@ -26,14 +25,7 @@ export function ProjectTag({
 }) {
   return (
     <ProjectTagHoverCard tag={tag}>
-      <NextLink
-        href={url}
-        className={cn(
-          badgeVariants({ variant: "outline" }),
-          "relative rounded-sm bg-card px-3 py-1 font-normal font-sans text-sm hover:bg-accent",
-          className,
-        )}
-      >
+      <NextLink href={url} className={cn("tag-chip", className)}>
         {tag.name}
         {showPendingIndicator && <LinkPendingOverlay />}
       </NextLink>

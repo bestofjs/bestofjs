@@ -115,7 +115,7 @@ export function TagSearchResult({
             <TagsIcons className="size-8" />
           )}
         </div>
-        <div className="pl-4 text-md">
+        <div className="pl-4">
           <span className={cn("group-aria-[selected]:text-accent-foreground")}>
             {displayedTags.map((tag) => tag.name).join(" + ")}
           </span>

@@ -58,7 +58,7 @@ export function HallOfFamePaginatedList({
           <TopPaginationControls
             paginationState={paginationState}
             buildPageURL={buildPageURL}
-            className="text-md"
+            className="text-base"
             compact
           />
         )}
