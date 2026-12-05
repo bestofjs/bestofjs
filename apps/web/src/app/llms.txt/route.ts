@@ -4,9 +4,36 @@ export function GET() {
   return new Response(
     `# Best of JS
 
-> A human-curated catalog of JavaScript, TypeScript, and web-platform projects, with discovery and popularity trends based on public GitHub data.
+> A human-curated catalog of JavaScript, TypeScript, and web-platform projects that tracks how fast each one gains GitHub stars: yesterday, the last 7 days, the last 30 days, and the last 12 months.
 
-Use Best of JS to discover web projects, browse categories, and compare GitHub popularity trends. Check upstream documentation and security information before choosing a dependency. Stars indicate popularity, not quality, security, or suitability.
+Best of JS helps developers and coding agents find the best tools for web development. Its distinctive data is star growth over time, not the star total. The GitHub API gives the current total for a repository in one call; it does not tell you how many stars the repository gained last week, or which form library grew fastest this month. Best of JS records a snapshot of every tracked project each day, so it can answer those questions directly.
+
+## When to use
+
+Use Best of JS when the question is about momentum, not size:
+
+- Which projects are trending now: stars added yesterday, the last 7 days, or the last 30 days, across the whole catalog or inside one category.
+- Which tool to pick for a web development job, for example a form library, a test runner, a bundler, or a state manager: open the matching tag and sort by recent growth to see what developers are adopting now, not what accumulated stars years ago.
+- Whether a project is rising, stable, or fading: its project page reports stars added per period.
+- Which projects grew most in a given past month: use the monthly rankings.
+- Which alternatives to a known project are gaining ground: open its project page, then browse its tags sorted by growth.
+- Which new projects are taking off before their star total makes them visible elsewhere.
+
+How to call it: fetch Markdown, not HTML. No authentication or API key is needed.
+
+1. /tags.md lists the categories.
+2. /projects.md?tags=react&sort=weekly lists the projects of one category, ranked by growth. The sort values for growth are daily, weekly, monthly, and yearly: stars gained over about 1, 7, 30, and 365 days before the latest daily snapshot. When a snapshot is missing, the daily value can be a two-day average and the monthly and yearly values can start from an older snapshot, so present the figures as approximate. Use sort=trending for a blended momentum score, sort=most-stars for the star total (the default), and sort=newest for recent additions to the catalog.
+3. /projects/react.md gives one project: description, repository, tags, star total, and trends.
+4. /rankings/monthly/<year>/<month>.md gives the projects that grew most in a given month, for example /rankings/monthly/2025/3.md. /rankings/monthly.md redirects to the latest available month.
+
+Do not use Best of JS for:
+
+- The current star total of a single repository. The GitHub API is the direct source.
+- Projects outside the web ecosystem, or an exhaustive list of all packages. The catalog is curated, so a missing project is not a signal about its quality.
+- Security audits, license checks, or vulnerability data. Check the upstream repository and advisories.
+- API documentation or usage instructions. Follow the link to the upstream README.
+
+Star growth indicates current developer interest, not quality, security, or suitability. Check upstream documentation before choosing a dependency.
 
 ## Pages
 

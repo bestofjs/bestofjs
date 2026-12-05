@@ -1,4 +1,4 @@
-import { GiftIcon, HeartIcon, PlusIcon } from "lucide-react";
+import { CompassIcon, GiftIcon, HeartIcon, PlusIcon } from "lucide-react";
 import NextLink from "next/link";
 
 import { StarIcon, TagIcon } from "@/components/core";
@@ -50,7 +50,7 @@ export function NewestProjectList({
             passHref
             className={cn(
               buttonVariants({ variant: "link" }),
-              "w-full text-md text-secondary-foreground",
+              "w-full text-base text-secondary-foreground",
             )}
           >
             View more »
@@ -78,13 +78,43 @@ export function PopularTagsList({ tags }: { tags: BestOfJS.Tag[] }) {
           passHref
           className={cn(
             buttonVariants({ variant: "link" }),
-            "w-full text-md text-secondary-foreground",
+            "w-full text-base text-secondary-foreground",
           )}
         >
           View all tags »
         </NextLink>
       </div>
     </Card>
+  );
+}
+
+export function WhyBestOfJSSection() {
+  return (
+    <div className="sm:px-4">
+      <SectionHeading
+        className="mb-4"
+        icon={<CompassIcon className="size-8" />}
+        title={<>Why {APP_DISPLAY_NAME}?</>}
+      />
+      <div className="space-y-4 pl-10 font-serif">
+        <p>
+          {APP_DISPLAY_NAME} is a human-curated catalog of JavaScript,
+          TypeScript, and web-platform projects, maintained since 2015. Every
+          day, it takes a snapshot of GitHub stars across the catalog so you can
+          see which tools are gaining momentum now — over the last day, week,
+          month, or year — rather than just which projects accumulated stars
+          years ago.
+        </p>
+        <p>
+          Browse by category to compare alternatives, follow monthly rankings,
+          or{" "}
+          <NextLink href="/about" className="underline">
+            learn more about how {APP_DISPLAY_NAME} works
+          </NextLink>
+          .
+        </p>
+      </div>
+    </div>
   );
 }
 
@@ -113,7 +143,7 @@ export function BestOfJSSection({ stars }: { stars: number | null }) {
             href={APP_REPO_URL}
             className={cn(
               buttonVariants({ variant: "outline", size: "lg" }),
-              "min-w-[260px] text-md",
+              "min-w-[260px] text-base",
             )}
           >
             Star on GitHub
@@ -126,7 +156,7 @@ export function BestOfJSSection({ stars }: { stars: number | null }) {
           href={SPONSOR_URL}
           className={cn(
             buttonVariants({ variant: "outline", size: "lg" }),
-            "text-md",
+            "text-base",
           )}
         >
           Sponsor

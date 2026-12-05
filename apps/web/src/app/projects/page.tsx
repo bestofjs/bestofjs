@@ -347,7 +347,7 @@ function CurrentTags({
           <NextLink
             key={tag.code}
             href={url}
-            className={cn(badgeVariants({ variant: "default" }), "text-md")}
+            className={cn(badgeVariants({ variant: "default" }), "text-base")}
           >
             {tag.name}
             <LinkPendingIcon>
@@ -363,7 +363,7 @@ function CurrentTags({
             page: 1,
             query: "",
           }))}
-          className={cn(badgeVariants({ variant: "default" }), "text-md")}
+          className={cn(badgeVariants({ variant: "default" }), "text-base")}
         >
           "{textQuery}"
           <LinkPendingIcon>

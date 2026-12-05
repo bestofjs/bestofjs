@@ -15,7 +15,7 @@ export function ProjectTagGroup<T extends TagFilterState = TagFilterState>({
   buildPageURL,
 }: Props<T>) {
   return (
-    <div className="-m-1 flex flex-wrap">
+    <div className="flex flex-wrap gap-2">
       {tags.map((tag) => {
         const url = buildPageURL
           ? buildPageURL(
@@ -28,17 +28,16 @@ export function ProjectTagGroup<T extends TagFilterState = TagFilterState>({
             )
           : `/projects?tags=${tag.code}`;
         return (
-          <div key={tag.code} className="m-1">
-            <ProjectTag
-              tag={tag}
-              url={url}
-              // A `buildPageURL` means the caller is a listing page, so the link
-              // only changes its search params: the list stays mounted and no
-              // loading shell appears. Without it the chip leads to /projects
-              // from somewhere else, and that route's skeleton covers the wait.
-              showPendingIndicator={Boolean(buildPageURL)}
-            />
-          </div>
+          <ProjectTag
+            key={tag.code}
+            tag={tag}
+            url={url}
+            // A `buildPageURL` means the caller is a listing page, so the link
+            // only changes its search params: the list stays mounted and no
+            // loading shell appears. Without it the chip leads to /projects
+            // from somewhere else, and that route's skeleton covers the wait.
+            showPendingIndicator={Boolean(buildPageURL)}
+          />
         );
       })}
     </div>

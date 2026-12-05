@@ -55,7 +55,7 @@ export async function DependenciesSection({
         )}
         {dependenciesNotOnBestOfJS.length > 0 && (
           <Card>
-            <Table className="text-md">
+            <Table className="text-base">
               <TableBody>
                 {dependenciesNotOnBestOfJS.map((dependency) => (
                   <TableRow key={dependency}>

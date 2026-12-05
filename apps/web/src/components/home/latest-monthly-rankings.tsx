@@ -42,7 +42,7 @@ async function renderLatestMonthlyRankings(app: WebApp) {
             passHref
             className={cn(
               buttonVariants({ variant: "link" }),
-              "w-full text-md text-secondary-foreground",
+              "w-full text-base text-secondary-foreground",
             )}
           >
             View monthly rankings »

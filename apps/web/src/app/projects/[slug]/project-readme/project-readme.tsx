@@ -34,7 +34,7 @@ export async function ReadmeCard({ project }: { project: ProjectDetails }) {
           href={getProjectRepositoryURL(project)}
           className={cn(
             buttonVariants({ variant: "link" }),
-            "w-full text-md text-secondary-foreground",
+            "w-full text-base text-secondary-foreground",
           )}
         >
           View {project.name} on GitHub
