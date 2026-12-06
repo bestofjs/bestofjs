@@ -56,7 +56,7 @@ function HallOfFameMemberCard({ member }: { member: HallOfFameMember }) {
                 href={`/projects/${project.slug}`}
                 className={cn(
                   badgeVariants({ variant: "outline" }),
-                  "text-md",
+                  "text-base",
                   "rounded-sm",
                   "hover:bg-accent",
                   "font-normal",

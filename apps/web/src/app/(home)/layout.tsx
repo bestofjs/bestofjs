@@ -9,6 +9,7 @@ import {
   MoreProjectsSection,
   NewestProjectList,
   PopularTagsList,
+  WhyBestOfJSSection,
 } from "@/components/home/home-sections";
 import { LatestMonthlyRankings } from "@/components/home/latest-monthly-rankings";
 import { Separator } from "@/components/ui/separator";
@@ -69,6 +70,10 @@ async function renderTrendsLayoutMain(app: WebApp, children: React.ReactNode) {
       </div>
 
       <LatestMonthlyRankings />
+
+      <Separator className="-mx-4 w-auto sm:mx-0" />
+
+      <WhyBestOfJSSection />
 
       <Separator className="-mx-4 w-auto sm:mx-0" />
 
