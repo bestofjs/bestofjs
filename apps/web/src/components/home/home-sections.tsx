@@ -1,7 +1,7 @@
 import { CompassIcon, GiftIcon, HeartIcon, PlusIcon } from "lucide-react";
 import NextLink from "next/link";
 
-import { StarIcon, TagIcon } from "@/components/core";
+import { OpenCollectiveIcon, StarIcon, TagIcon } from "@/components/core";
 import { SectionHeading } from "@/components/core/section";
 import { ExternalLink } from "@/components/core/typography";
 import {
@@ -15,6 +15,7 @@ import {
   ADD_PROJECT_REQUEST_URL,
   APP_DISPLAY_NAME,
   APP_REPO_URL,
+  OPEN_COLLECTIVE_URL,
   SPONSOR_URL,
 } from "@/config/site";
 import { formatNumber } from "@/helpers/numbers";
@@ -121,29 +122,22 @@ export function WhyBestOfJSSection() {
 /** `stars` is null when the repo has no star count yet — the button is hidden. */
 export function BestOfJSSection({ stars }: { stars: number | null }) {
   return (
-    <div className="flex flex-col justify-between gap-4 sm:px-4 md:flex-row">
-      <div>
-        <SectionHeading
-          className="mb-4"
-          icon={<HeartIcon className="size-8" />}
-          title={<>Do you find {APP_DISPLAY_NAME} useful?</>}
-        />
-        <div className="pl-10 font-serif">
-          <p>
-            Show your appreciation by starring the project on{" "}
-            <ExternalLink url={APP_REPO_URL}>GitHub</ExternalLink>, or becoming
-            a <ExternalLink url={SPONSOR_URL}>sponsor</ExternalLink>.
-          </p>
-          <p>Thank you for your support!</p>
-        </div>
-      </div>
-      <div className="flex flex-col gap-4">
+    <div className="sm:px-4">
+      <SectionHeading
+        className="mb-4"
+        icon={<HeartIcon className="size-8" />}
+        title={<>Do you find {APP_DISPLAY_NAME} useful?</>}
+      />
+      <p className="pl-10 font-serif">
+        Star the project or become a sponsor. Thank you for your support!
+      </p>
+      <div className="mt-4 flex flex-col gap-4 md:flex-row md:flex-wrap md:items-center md:justify-center lg:justify-between lg:pl-10">
         {stars !== null && (
           <a
             href={APP_REPO_URL}
             className={cn(
               buttonVariants({ variant: "outline", size: "lg" }),
-              "min-w-[260px] text-base",
+              "text-base",
             )}
           >
             Star on GitHub
@@ -152,18 +146,32 @@ export function BestOfJSSection({ stars }: { stars: number | null }) {
             </span>
           </a>
         )}
-        <a
-          href={SPONSOR_URL}
-          className={cn(
-            buttonVariants({ variant: "outline", size: "lg" }),
-            "text-base",
-          )}
-        >
-          Sponsor
-          <span className="ml-4 inline-flex align-center">
-            <HeartIcon className="size-5" />
-          </span>
-        </a>
+        <div className="flex flex-col gap-4 md:flex-row lg:ml-auto">
+          <a
+            href={SPONSOR_URL}
+            className={cn(
+              buttonVariants({ variant: "outline", size: "lg" }),
+              "text-base",
+            )}
+          >
+            GitHub Sponsors
+            <span className="ml-4 inline-flex align-center">
+              <HeartIcon className="size-5 text-pink-500" />
+            </span>
+          </a>
+          <a
+            href={OPEN_COLLECTIVE_URL}
+            className={cn(
+              buttonVariants({ variant: "outline", size: "lg" }),
+              "text-base",
+            )}
+          >
+            Open Collective
+            <span className="ml-4 inline-flex align-center">
+              <OpenCollectiveIcon aria-hidden="true" size={20} />
+            </span>
+          </a>
+        </div>
       </div>
     </div>
   );

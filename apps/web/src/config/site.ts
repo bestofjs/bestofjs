@@ -6,6 +6,7 @@ export const APP_REPO_URL = "https://github.com/" + APP_REPO_FULL_NAME;
 export const DISCORD_URL = "https://discord.com/invite/rdctdFX2qR";
 export const RISING_STARS_URL = "https://risingstars.js.org";
 export const SPONSOR_URL = `https://github.com/sponsors/michaelrambeau`;
+export const OPEN_COLLECTIVE_URL = `https://opencollective.com/bestofjs`;
 export const STATE_OF_JS_URL = `https://stateofjs.com`;
 export const APP_VERSION = process.env.NEXT_PUBLIC_VERSION || "0.0.0";
 export const ISSUE_TRACKER_URL = `https://github.com/michaelrambeau/bestofjs`;

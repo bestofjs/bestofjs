@@ -1,6 +1,7 @@
 import {
   ADD_PROJECT_REQUEST_URL,
   ISSUE_TRACKER_URL,
+  OPEN_COLLECTIVE_URL,
   SPONSOR_URL,
 } from "@/config/site";
 export const publicContent = {
@@ -39,10 +40,7 @@ export const publicContent = {
         ],
         links: [
           { label: "GitHub sponsors", url: SPONSOR_URL },
-          {
-            label: "Open Collective",
-            url: "https://opencollective.com/bestofjs",
-          },
+          { label: "Open Collective", url: OPEN_COLLECTIVE_URL },
         ],
       },
     ],
