@@ -164,6 +164,29 @@ Current allowlist:
 - Manual on noai: `.md` and `/llms.txt` return 404 without a `text/markdown` body
   on reserved paths.
 
+### Verify project search over MCP
+
+Run `pnpm -F web dev --hostname localhost` with the usual development Postgres configuration and a
+populated catalog with weekly trend data. With Node.js 24 or later, run the
+verifier from the repository root.
+
+```sh
+node apps/web/scripts/verify-mcp-search.mjs
+```
+
+The script defaults to `http://localhost:3000`. Pass `--url` with the origin of
+another local server or a publicly reachable main-app preview running this
+change. To also check the No AI deployment, pass `--noai-url` with the origin of
+a preview or a dev server started from a separate checkout with
+`BESTOFJS_APP=noai`.
+
+A successful run prints `PASS` for tool discovery and the ordered project slugs
+for two weekly searches. It checks React component projects, then narrows the
+same tags with `shadcn`. The ranked slugs, stars, weekly star changes, totals, and
+pagination must match `/projects.md` with the same filters. When requested, the
+No AI check prints `PASS` for HTTP 404 on `/projects.md` and `POST /mcp`. Share
+the terminal output as the receipt. The verifier needs no model or credentials.
+
 ## Operational notes
 
 - Markdown responses use `Cache-Control: private, no-store`.

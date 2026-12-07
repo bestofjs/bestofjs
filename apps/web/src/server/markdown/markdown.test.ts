@@ -81,6 +81,19 @@ describe("public routing", () => {
       ).headers.has("x-middleware-rewrite"),
     ).toBe(false);
   });
+  it("passes MCP requests through without Markdown negotiation", () => {
+    const response = proxy(
+      request("/mcp", {
+        accept: "text/markdown",
+        "x-bestofjs-markdown-fallback": "1",
+      }),
+    );
+    expect(response.headers.get("x-middleware-next")).toBe("1");
+    expect(response.headers.has("x-middleware-rewrite")).toBe(false);
+    expect(
+      response.headers.has("x-middleware-request-x-bestofjs-markdown-fallback"),
+    ).toBe(false);
+  });
   it("disables the agent endpoints on No AI", () => {
     app.isMainApp = false;
     try {
@@ -88,6 +101,9 @@ describe("public routing", () => {
         "/index.md",
         "/llms.txt",
         "/llms%2etxt",
+        "/mcp",
+        "/mcp/",
+        "/%6dcp",
         "/markdown",
         "/projects/markdown",
         "/projects/%6darkdown",
@@ -96,6 +112,11 @@ describe("public routing", () => {
         expect(response.status).toBe(404);
         expect(response.headers.get("content-type")).toBeNull();
       }
+      expect(
+        proxy(
+          new NextRequest("https://noai.bestofjs.org/mcp", { method: "POST" }),
+        ).status,
+      ).toBe(404);
       expect(
         proxy(request("/", { accept: "text/markdown" })).headers.has(
           "x-middleware-rewrite",

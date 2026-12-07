@@ -17,6 +17,7 @@
     "typecheck:watch": "tsc --noEmit --watch"
   },
   "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
     "@repo/api": "workspace:*",
     "@repo/core": "workspace:*",
     "@t3-oss/env-nextjs": "^0.11.1",
@@ -37,6 +38,7 @@
     "dotenv-cli": "catalog:",
     "es-toolkit": "^1.31.0",
     "lucide-react": "0.428.0",
+    "mcp-handler": "^2.5.0",
     "mingo": "6.4.15",
     "next": "catalog:",
     "next-themes": "^0.4.6",
