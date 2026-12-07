@@ -166,7 +166,7 @@ Current allowlist:
 
 ### Verify project search over MCP
 
-Run `pnpm -F web dev --hostname localhost` with the usual development Postgres configuration and a
+Run `pnpm -F web dev` with the usual development Postgres configuration and a
 populated catalog with weekly trend data. With Node.js 24 or later, run the
 verifier from the repository root.
 
