@@ -219,6 +219,13 @@
       "parentCode": null
     },
     {
+      "code": "captcha",
+      "name": "captcha",
+      "description": "Challenges that tell humans from bots and AI agents, to protect forms and APIs from spam and abuse",
+      "facet": "category",
+      "parentCode": "security"
+    },
+    {
       "code": "chart",
       "name": "Charting",
       "description": "Charting libraries to visualize data in the browser",
@@ -1106,8 +1113,8 @@
     },
     {
       "code": "playground",
-      "name": "Playground",
-      "description": null,
+      "name": "Code Playground / Workshop",
+      "description": "Code playgrounds and component workshops to write, run and showcase code or UI components in isolation.",
       "facet": "category",
       "parentCode": null
     },
@@ -2039,6 +2046,18 @@
       ]
     },
     {
+      "slug": "adminkit",
+      "name": "AdminKit",
+      "description": "Free admin dashboard template based on Bootstrap 5",
+      "repository": "adminkit/adminkit",
+      "status": "active",
+      "directTags": [
+        "bootstrap",
+        "dashboard",
+        "html"
+      ]
+    },
+    {
       "slug": "adonis",
       "name": "Adonis",
       "description": "TS-first web framework for building web apps and API servers. It comes with support for testing, modern tooling, an ecosystem of official packages, and more",
@@ -2132,6 +2151,19 @@
       ]
     },
     {
+      "slug": "agent-browser",
+      "name": "agent-browser",
+      "description": "Browser automation CLI for AI agents",
+      "repository": "vercel-labs/agent-browser",
+      "status": "active",
+      "directTags": [
+        "ai",
+        "automation",
+        "cli",
+        "rust"
+      ]
+    },
+    {
       "slug": "agent-skills",
       "name": "React Best Practices",
       "description": "A collection of skills for AI coding agents. Skills are packaged instructions and scripts that extend agent capabilities.",
@@ -2205,6 +2237,19 @@
       ]
     },
     {
+      "slug": "ai-canvas-tauri",
+      "name": "AI Canvas Tauri",
+      "description": "Desktop workspace for AI image and video creation with node-based workflows, storyboards and media management",
+      "repository": "Tenney95/AI-Canvas-tauri",
+      "status": "active",
+      "directTags": [
+        "ai",
+        "desktop-app",
+        "react",
+        "video"
+      ]
+    },
+    {
       "slug": "ai-chatbot",
       "name": "AI Chatbot",
       "description": "A full-featured, hackable Next.js AI chatbot built by Vercel",
@@ -2215,6 +2260,17 @@
         "boilerplate",
         "bot",
         "nextjs"
+      ]
+    },
+    {
+      "slug": "ai-driven-dev",
+      "name": "AI-Driven Dev",
+      "description": "AI-driven development framework that installs skills and agents into AI coding tools to take a request from spec to reviewed draft pull request",
+      "repository": "ai-driven-dev/framework",
+      "status": "active",
+      "directTags": [
+        "ai",
+        "ai-methodology"
       ]
     },
     {
@@ -2539,6 +2595,18 @@
       ]
     },
     {
+      "slug": "altcha",
+      "name": "ALTCHA",
+      "description": "Self-hosted, privacy-friendly CAPTCHA alternative based on proof of work, with no cookies or fingerprinting",
+      "repository": "altcha-org/altcha",
+      "status": "active",
+      "directTags": [
+        "captcha",
+        "self-hosted",
+        "webcomponent"
+      ]
+    },
+    {
       "slug": "amaze-ui",
       "name": "Amaze UI",
       "description": "Amaze UI, a mobile-first and modular front-end framework.",
@@ -2812,6 +2880,17 @@
       ]
     },
     {
+      "slug": "animation-handbook",
+      "name": "Animation Handbook",
+      "description": "Visual reference of 176 web animation techniques with live demos, plain HTML/CSS/JS code and ready-to-use AI prompts",
+      "repository": "matinmonshizadeh/animation-handbook",
+      "status": "active",
+      "directTags": [
+        "animation",
+        "learning"
+      ]
+    },
+    {
       "slug": "animejs",
       "name": "Anime.js",
       "description": "Javascript Animation Engine",
@@ -2945,6 +3024,18 @@
         "ai",
         "component",
         "react"
+      ]
+    },
+    {
+      "slug": "antv-ava",
+      "name": "AntV AVA",
+      "description": "Data analysis framework for AI agents: query files and databases with SQL, define reusable metrics and generate interactive reports",
+      "repository": "antvis/AVA",
+      "status": "active",
+      "directTags": [
+        "ai",
+        "chart",
+        "sql"
       ]
     },
     {
@@ -3428,6 +3519,17 @@
       ]
     },
     {
+      "slug": "astrobook",
+      "name": "Astrobook",
+      "description": "Minimal Storybook alternative built on Astro, to develop and showcase UI components from React, Vue, Svelte, Solid, Lit and more",
+      "repository": "ocavue/astrobook",
+      "status": "active",
+      "directTags": [
+        "astro",
+        "playground"
+      ]
+    },
+    {
       "slug": "astroturf",
       "name": "Astroturf",
       "description": "An \"artificial\" css-in-js for those that want it all.",
@@ -3638,7 +3740,7 @@
       "slug": "automock",
       "name": "Automock",
       "description": "Easier Unit Testing for TypeScript Dependency Injection Frameworks",
-      "repository": "suites-dev/suites-unit",
+      "repository": "suites-dev/unit",
       "status": "active",
       "directTags": [
         "di",
@@ -3736,6 +3838,17 @@
       "directTags": [
         "modal",
         "notify"
+      ]
+    },
+    {
+      "slug": "awesome-reveal",
+      "name": "Awesome Reveal",
+      "description": "Reveal-on-scroll animations for React, Vue, Svelte, Astro and plain JavaScript, built on IntersectionObserver and the Web Animations API",
+      "repository": "awesome-reveal/awesome-reveal",
+      "status": "active",
+      "directTags": [
+        "animation",
+        "scrolling"
       ]
     },
     {
@@ -4036,7 +4149,7 @@
       "slug": "beasties",
       "name": "Beasties",
       "description": "A library to inline your app's critical CSS and lazy-load the rest.",
-      "repository": "danielroe/beasties",
+      "repository": "made-in-common/beasties",
       "status": "active",
       "directTags": [
         "performance"
@@ -4408,6 +4521,17 @@
       ]
     },
     {
+      "slug": "binance",
+      "name": "Binance SDK",
+      "description": "TypeScript SDK for Binance REST and WebSocket APIs",
+      "repository": "sieblyio/binance",
+      "status": "active",
+      "directTags": [
+        "crypto-currency",
+        "sdk"
+      ]
+    },
+    {
       "slug": "biome",
       "name": "Biome",
       "description": "A toolchain for web projects, aimed to provide functionalities to maintain them. ",
@@ -4473,6 +4597,20 @@
       "directTags": [
         "chart",
         "react"
+      ]
+    },
+    {
+      "slug": "bklit-ui",
+      "name": "Bklit UI",
+      "description": "Open-source animated chart components for React (shadcn/ui) and React Native (beta), built on D3, Motion and Tailwind CSS",
+      "repository": "bklit/bklit-ui",
+      "status": "active",
+      "directTags": [
+        "chart",
+        "d3",
+        "react",
+        "shadcn",
+        "tailwind"
       ]
     },
     {
@@ -4682,6 +4820,17 @@
       "directTags": [
         "component",
         "react"
+      ]
+    },
+    {
+      "slug": "blume",
+      "name": "Blume",
+      "description": "Zero-config docs framework built on Astro: turn a folder of Markdown or MDX into a docs site ready for humans and AI agents",
+      "repository": "haydenbleasel/blume",
+      "status": "active",
+      "directTags": [
+        "astro",
+        "doc"
       ]
     },
     {
@@ -5070,7 +5219,7 @@
       "slug": "britecharts",
       "name": "Britecharts",
       "description": "Client-side reusable Charting Library based on D3.js v4 that allows easy and intuitive use of charts and components that can be composed together creating amazing visualizations.",
-      "repository": "eventbrite/britecharts",
+      "repository": "britecharts/britecharts",
       "status": "active",
       "directTags": [
         "chart",
@@ -5385,6 +5534,17 @@
       ]
     },
     {
+      "slug": "bybit-api",
+      "name": "Bybit API",
+      "description": "TypeScript SDK for Bybit REST and WebSocket APIs",
+      "repository": "sieblyio/bybit-api",
+      "status": "active",
+      "directTags": [
+        "crypto-currency",
+        "sdk"
+      ]
+    },
+    {
       "slug": "bytesize-icons",
       "name": "Bytesize Icons",
       "description": "A tiny style-controlled SVG iconset",
@@ -5616,6 +5776,7 @@
       "repository": "tiagozip/cap",
       "status": "active",
       "directTags": [
+        "captcha",
         "security",
         "webassembly"
       ]
@@ -6564,6 +6725,18 @@
       "status": "active",
       "directTags": [
         "flow"
+      ]
+    },
+    {
+      "slug": "cobe",
+      "name": "COBE",
+      "description": "5KB WebGL globe library to display an interactive dotted Earth with markers",
+      "repository": "shuding/cobe",
+      "status": "active",
+      "directTags": [
+        "3d",
+        "map",
+        "webgl"
       ]
     },
     {
@@ -7720,7 +7893,7 @@
       "slug": "culori",
       "name": "Culori",
       "description": "A comprehensive color library for JavaScript",
-      "repository": "Evercoder/culori",
+      "repository": "danburzo/culori",
       "status": "active",
       "directTags": [
         "color"
@@ -7989,6 +8162,17 @@
       "directTags": [
         "shadcn",
         "table"
+      ]
+    },
+    {
+      "slug": "datamatrix-svg",
+      "name": "Data Matrix SVG",
+      "description": "Data Matrix 2D code generator with compact SVG output, square, rectangular and DMRE symbols, in vanilla JavaScript with no dependencies",
+      "repository": "datalog/datamatrix-svg",
+      "status": "active",
+      "directTags": [
+        "qrcode",
+        "svg"
       ]
     },
     {
@@ -8533,6 +8717,17 @@
       ]
     },
     {
+      "slug": "ding",
+      "name": "Ding",
+      "description": "Toasts with real spring physics. One toast that morphs in place. No dependencies. React, Svelte and plain DOM.",
+      "repository": "YusufCeng1z/ding",
+      "status": "active",
+      "directTags": [
+        "notify",
+        "react"
+      ]
+    },
+    {
       "slug": "dinoql",
       "name": "dinoql",
       "description": "A customizable GraphQL style query language for interacting with JavaScript objects.",
@@ -8986,6 +9181,18 @@
       ]
     },
     {
+      "slug": "dragology",
+      "name": "Dragology",
+      "description": "Declarative, composable drag-and-drop interactions for SVG in React",
+      "repository": "declarative-dragging/dragology",
+      "status": "active",
+      "directTags": [
+        "dnd",
+        "react",
+        "svg"
+      ]
+    },
+    {
       "slug": "dragula",
       "name": "Dragula",
       "description": "Drag and drop so simple it hurts ",
@@ -9242,6 +9449,18 @@
       "directTags": [
         "framework",
         "vdom"
+      ]
+    },
+    {
+      "slug": "e2e",
+      "name": "e2e",
+      "description": "Agentic end-to-end testing framework for web and mobile apps: describe goals in plain English, assert with locators, replay recorded steps in CI without a model",
+      "repository": "e2e-inc/e2e",
+      "status": "active",
+      "directTags": [
+        "ai",
+        "automation",
+        "test"
       ]
     },
     {
@@ -10823,6 +11042,17 @@
       ]
     },
     {
+      "slug": "fastagent",
+      "name": "FastAgent",
+      "description": "Durable AI agent runtime for TypeScript with human-in-the-loop pause and resume, isolated sandboxes, skills and MCP, and resumable streams",
+      "repository": "fastagent-sh/fastagent",
+      "status": "active",
+      "directTags": [
+        "ai",
+        "ai-agents"
+      ]
+    },
+    {
       "slug": "fastest-validator",
       "name": "fastest-validator",
       "description": " The fastest JS validator library for NodeJS",
@@ -10938,6 +11168,17 @@
       "status": "active",
       "directTags": [
         "i18n"
+      ]
+    },
+    {
+      "slug": "fcaptcha",
+      "name": "FCaptcha",
+      "description": "Self-hosted, invisible CAPTCHA that detects bots and AI agents driving real browsers, a drop-in for Turnstile and reCAPTCHA",
+      "repository": "WebDecoy/FCaptcha",
+      "status": "active",
+      "directTags": [
+        "captcha",
+        "self-hosted"
       ]
     },
     {
@@ -11260,6 +11501,17 @@
       "directTags": [
         "react-native",
         "virtual-list"
+      ]
+    },
+    {
+      "slug": "flashwright",
+      "name": "Flashwright",
+      "description": "Drop-in Playwright fork with the same API and test runner, running end-to-end tests 2-4x faster",
+      "repository": "xcodebeast/flashwright",
+      "status": "active",
+      "directTags": [
+        "automation",
+        "test"
       ]
     },
     {
@@ -11756,7 +12008,7 @@
       "slug": "fontaine",
       "name": "Fontaine",
       "description": "Automatic font fallback based on font metrics",
-      "repository": "unjs/fontaine",
+      "repository": "made-in-common/fontaine",
       "status": "active",
       "directTags": [
         "font"
@@ -12034,6 +12286,17 @@
       "directTags": [
         "hook",
         "react"
+      ]
+    },
+    {
+      "slug": "fp-pack",
+      "name": "fp-pack",
+      "description": "Functional toolkit for type-safe pipelines in JavaScript and TypeScript",
+      "repository": "superlucky84/fp-pack",
+      "status": "active",
+      "directTags": [
+        "fp",
+        "util"
       ]
     },
     {
@@ -13515,6 +13778,18 @@
       ]
     },
     {
+      "slug": "gravity-ui",
+      "name": "Gravity UI",
+      "description": "React component library with customizable themes and design tokens for building web applications",
+      "repository": "gravity-ui/uikit",
+      "status": "active",
+      "directTags": [
+        "component",
+        "design-system",
+        "react"
+      ]
+    },
+    {
       "slug": "greenlet",
       "name": "Greenlet",
       "description": "Move an async function into its own thread",
@@ -13892,7 +14167,7 @@
       "slug": "handraw",
       "name": "Handraw",
       "description": "A whiteboard supporting Chinese hand draw font and multi-canvas based on Excalidraw.",
-      "repository": "korbinjoe/excalidraw-cn",
+      "repository": "hijoebon/excalidraw-cn",
       "status": "active",
       "directTags": [
         "canvas",
@@ -14661,7 +14936,7 @@
       "slug": "hwy",
       "name": "Hwy",
       "description": "A lightweight, flexible, and powerful alternative to NextJS, based on HTMX instead of React",
-      "repository": "vormadev/vorma",
+      "repository": "samueljcook/osh",
       "status": "active",
       "directTags": [
         "fullstack"
@@ -14871,7 +15146,7 @@
       "slug": "icones",
       "name": "Icônes",
       "description": "Icon Explorer with Instant searching, powered by Iconify ",
-      "repository": "antfu-collective/icones",
+      "repository": "made-in-common/icones",
       "status": "active",
       "directTags": [
         "icon"
@@ -15526,6 +15801,17 @@
       ]
     },
     {
+      "slug": "is-kit",
+      "name": "is-kit",
+      "description": "Lightweight, zero-dependency toolkit to build composable TypeScript type guards that preserve natural type narrowing",
+      "repository": "necoz-oss/is-kit",
+      "status": "active",
+      "directTags": [
+        "types",
+        "validation"
+      ]
+    },
+    {
       "slug": "is-online",
       "name": "is-online",
       "description": "Check if the internet connection is up",
@@ -15793,6 +16079,17 @@
         "canvas",
         "random",
         "svg"
+      ]
+    },
+    {
+      "slug": "jeasx",
+      "name": "Jeasx",
+      "description": "Server-side rendering framework using JSX as a templating language, built on Fastify and esbuild",
+      "repository": "jeasx/jeasx",
+      "status": "active",
+      "directTags": [
+        "nodejs-framework",
+        "template"
       ]
     },
     {
@@ -16432,7 +16729,7 @@
       "slug": "jsplumb",
       "name": "jsPlumb",
       "description": "Visual connectivity for webapps",
-      "repository": "jsplumb/jsplumb",
+      "repository": "visuallyjs/visuallyjs",
       "status": "active",
       "directTags": [
         "diagram"
@@ -16610,7 +16907,7 @@
     },
     {
       "slug": "justd",
-      "name": "Justd",
+      "name": "Intent UI",
       "description": "A chill set of React components, built on top of React Aria Components and Tailwind CSS. Easy to customize and just copy & paste into your React projects.",
       "repository": "irsyadadl/intentui",
       "status": "active",
@@ -16972,6 +17269,18 @@
       "directTags": [
         "framework",
         "reactive"
+      ]
+    },
+    {
+      "slug": "knovum",
+      "name": "Knovum",
+      "description": "Local-first AI knowledge workspace for the desktop: ingest notes, PDFs and recordings, with local transcription, OCR and cited answers",
+      "repository": "madebyzan/knovum",
+      "status": "active",
+      "directTags": [
+        "ai",
+        "desktop-app",
+        "vue"
       ]
     },
     {
@@ -17559,6 +17868,17 @@
       ]
     },
     {
+      "slug": "lettra",
+      "name": "Lettra",
+      "description": "Sharp MSDF text rendering for Three.js WebGPURenderer and TSL, with a CLI to bake font atlases",
+      "repository": "joyco-studio/lettra",
+      "status": "active",
+      "directTags": [
+        "3d",
+        "typo"
+      ]
+    },
+    {
       "slug": "lexical",
       "name": "Lexical",
       "description": "An extensible text editor framework that provides excellent reliability, accessibility and performance.",
@@ -17599,6 +17919,17 @@
       "directTags": [
         "dom",
         "util"
+      ]
+    },
+    {
+      "slug": "liftbox",
+      "name": "Liftbox",
+      "description": "React lightbox with zoom, thumbnails, video, slideshows and gallery layouts",
+      "repository": "esdrassantos06/liftbox",
+      "status": "active",
+      "directTags": [
+        "react",
+        "viewer"
       ]
     },
     {
@@ -18270,6 +18601,18 @@
       ]
     },
     {
+      "slug": "louez",
+      "name": "Louez",
+      "description": "Open-source equipment rental platform to manage inventory, reservations, customers and contracts, with online storefronts, to self-host or use in the cloud",
+      "repository": "Synapsr/Louez",
+      "status": "active",
+      "directTags": [
+        "ecommerce",
+        "nextjs",
+        "self-hosted"
+      ]
+    },
+    {
       "slug": "lovefield",
       "name": "Lovefield",
       "description": "A cross-browser, SQL-like, relational query engine for Web in pure JavaScript.",
@@ -18583,7 +18926,7 @@
       "slug": "magic-regexp",
       "name": "magic-regexp",
       "description": "A compiled-away, type-safe, readable RegExp alternative",
-      "repository": "unjs/magic-regexp",
+      "repository": "danielroe/magic-regexp",
       "status": "active",
       "directTags": [
         "regexp"
@@ -20093,6 +20436,18 @@
       ]
     },
     {
+      "slug": "mirotalk-bro",
+      "name": "MiroTalk BRO",
+      "description": "Self-hosted WebRTC live broadcasting platform for real-time video, audio and screen streaming",
+      "repository": "miroslavpejic85/mirotalkbro",
+      "status": "active",
+      "directTags": [
+        "self-hosted",
+        "video",
+        "webrtc"
+      ]
+    },
+    {
       "slug": "mirotalk-c2c",
       "name": "MiroTalk C2C",
       "description": "Real-time cam-2-cam video calls & screen sharing, end-to-end encrypted, to embed in any website with a simple iframe.",
@@ -20105,6 +20460,19 @@
         "video",
         "webrtc",
         "websocket"
+      ]
+    },
+    {
+      "slug": "mirotalk-lk",
+      "name": "MiroTalk LK",
+      "description": "Self-hosted, open-source WebRTC video meetings powered by LiveKit (Docker or LiveKit Cloud), with host controls, webinar mode, recording, live streaming, live captions, whiteboard, and E2EE",
+      "repository": "miroslavpejic85/mirotalk-lk",
+      "status": "active",
+      "directTags": [
+        "realtime",
+        "self-hosted",
+        "video",
+        "webrtc"
       ]
     },
     {
@@ -20669,6 +21037,17 @@
       "directTags": [
         "reactive",
         "stream"
+      ]
+    },
+    {
+      "slug": "motherload",
+      "name": "Motherload",
+      "description": "Typed imports for data files like TOML, YAML, CSV and .env, powered by TypeScript content mappers",
+      "repository": "colinhacks/motherload",
+      "status": "active",
+      "directTags": [
+        "config",
+        "types"
       ]
     },
     {
@@ -21847,7 +22226,7 @@
       "slug": "ni",
       "name": "ni",
       "description": "Use the right package manager",
-      "repository": "antfu-collective/ni",
+      "repository": "made-in-common/ni",
       "status": "active",
       "directTags": [
         "package"
@@ -22679,7 +23058,7 @@
       "slug": "number-precision",
       "name": "number-precision",
       "description": "Perform addition, subtraction, multiplication and division operations preci...",
-      "repository": "nefe/number-precision",
+      "repository": "camsong/number-precision",
       "status": "active",
       "directTags": [
         "math"
@@ -23107,6 +23486,17 @@
       ]
     },
     {
+      "slug": "okx-api",
+      "name": "OKX API",
+      "description": "TypeScript SDK for OKX REST and WebSocket APIs",
+      "repository": "sieblyio/okx-api",
+      "status": "active",
+      "directTags": [
+        "crypto-currency",
+        "sdk"
+      ]
+    },
+    {
       "slug": "ola",
       "name": "Ola",
       "description": "Smooth animation library for interpolating numbers",
@@ -23405,6 +23795,18 @@
       "directTags": [
         "analytics",
         "self-hosted"
+      ]
+    },
+    {
+      "slug": "openqodex",
+      "name": "OpenQodex",
+      "description": "AI code review for coding agents, checking every change with scanners and a separate reviewer before you push",
+      "repository": "openqodex/openqodex",
+      "status": "active",
+      "directTags": [
+        "ai",
+        "security",
+        "skills"
       ]
     },
     {
@@ -25485,6 +25887,19 @@
       ]
     },
     {
+      "slug": "pots",
+      "name": "Pots",
+      "description": "Open-source personal agent running on your computer, inside Slack, Discord, Telegram and other chat apps, on the AI subscription you already pay for",
+      "repository": "Crokily/pi-durable-bot",
+      "status": "active",
+      "directTags": [
+        "ai",
+        "ai-agents",
+        "bot",
+        "self-hosted"
+      ]
+    },
+    {
       "slug": "pouchdb",
       "name": "PouchDB",
       "description": "Database inspired by Apache CouchDB that is designed to run well within the browser.",
@@ -26561,6 +26976,19 @@
       ]
     },
     {
+      "slug": "rakazo",
+      "name": "Rakazo",
+      "description": "Open-source, self-hosted AI teammates with memory, routines, sandboxed computers and any model you choose",
+      "repository": "elie222/rakazo",
+      "status": "active",
+      "directTags": [
+        "ai",
+        "ai-agents",
+        "bot",
+        "self-hosted"
+      ]
+    },
+    {
       "slug": "rakkas",
       "name": "Rakkas",
       "description": "Bleeding-edge React framework powered by Vite",
@@ -27463,7 +27891,7 @@
       "slug": "react-flip-numbers",
       "name": "React Flip Numbers",
       "description": "Flip your numbers in 3D",
-      "repository": "beekai-oss/react-flip-numbers",
+      "repository": "bluebill1049/react-flip-numbers",
       "status": "active",
       "directTags": [
         "animation",
@@ -28144,7 +28572,7 @@
       "slug": "react-native-for-web",
       "name": "React Native for Web",
       "description": "Run React Native components and APIs on the web",
-      "repository": "necolas/react-native-web",
+      "repository": "react/react-native-web",
       "status": "active",
       "directTags": [
         "component",
@@ -30007,7 +30435,7 @@
       "slug": "redux-undo",
       "name": "redux-undo",
       "description": "higher order reducer to add undo/redo functionality to redux state containers",
-      "repository": "omnidan/redux-undo",
+      "repository": "danielbugl/redux-undo",
       "status": "active",
       "directTags": [
         "redux"
@@ -30853,6 +31281,17 @@
       ]
     },
     {
+      "slug": "reylo",
+      "name": "Reylo",
+      "description": "Import .sql files into TypeScript with full type inference read from the database, for Postgres, MySQL and SQLite",
+      "repository": "reylosql/reylo",
+      "status": "active",
+      "directTags": [
+        "sql",
+        "types"
+      ]
+    },
+    {
       "slug": "rheostat",
       "name": "Rheostat",
       "description": "Rheostat is a www, mobile, and accessible slider component built with React",
@@ -31652,6 +32091,18 @@
       "status": "active",
       "directTags": [
         "websocket"
+      ]
+    },
+    {
+      "slug": "sashay",
+      "name": "Sashay",
+      "description": "Sliding panes layout in the style of webOS, with draggable edges and URL-encodable state: React components on a zero-dependency core",
+      "repository": "vcarl/sashay",
+      "status": "active",
+      "directTags": [
+        "layout",
+        "react",
+        "touch"
       ]
     },
     {
@@ -35276,7 +35727,7 @@
     },
     {
       "slug": "tanstack-hotkeys",
-      "name": "hotkeys",
+      "name": "TanStack Hotkeys",
       "description": "Type-Safe keyboard shortcuts library with awesome devtools",
       "repository": "TanStack/hotkeys",
       "status": "active",
@@ -35286,6 +35737,17 @@
         "solid",
         "svelte",
         "vue"
+      ]
+    },
+    {
+      "slug": "tanstack-oracles",
+      "name": "TanStack Oracles",
+      "description": "Define how software should behave and let coding agents check it, combining property-based, model-based and mutation testing with fuzzing",
+      "repository": "TanStack/oracles",
+      "status": "active",
+      "directTags": [
+        "ai",
+        "test"
       ]
     },
     {
@@ -35520,7 +35982,7 @@
       "slug": "taze",
       "name": "Taze",
       "description": "🥦 A modern cli tool that keeps your deps fresh",
-      "repository": "antfu-collective/taze",
+      "repository": "made-in-common/taze",
       "status": "active",
       "directTags": [
         "dependencies"
@@ -36009,6 +36471,18 @@
       "status": "active",
       "directTags": [
         "performance"
+      ]
+    },
+    {
+      "slug": "tinybrowser",
+      "name": "tinybrowser",
+      "description": "Tiny embeddable browser engine written in Rust: drive it with Playwright or Selenium over CDP and WebDriver, or run it as WebAssembly",
+      "repository": "tinybrowser-dev/tinybrowser",
+      "status": "active",
+      "directTags": [
+        "automation",
+        "rust",
+        "webassembly"
       ]
     },
     {
@@ -37366,6 +37840,16 @@
       ]
     },
     {
+      "slug": "typed-channel",
+      "name": "Typed Channel",
+      "description": "Type-safe messaging and cancelable requests across apps, workers, iframes and browser tabs",
+      "repository": "psd-coder/typed-channel",
+      "status": "active",
+      "directTags": [
+        "pubsub"
+      ]
+    },
+    {
       "slug": "typedai",
       "name": "TypedAI",
       "description": "TypeScript AI platform with AI chat, Autonomous agents, Software developer agents, chatbots and more",
@@ -37649,7 +38133,7 @@
       "slug": "typist",
       "name": "Typist",
       "description": "The mighty Tiptap-based rich-text editor that powers Doist products",
-      "repository": "Doist/typist",
+      "repository": "todoist/typist",
       "status": "active",
       "directTags": [
         "react",
@@ -37709,6 +38193,19 @@
       "directTags": [
         "react",
         "routing"
+      ]
+    },
+    {
+      "slug": "ui-sdk",
+      "name": "UI SDK",
+      "description": "Library of accessible UI behaviors to build components with agents, with adapters for React, Vue, Svelte, Solid and Web Components",
+      "repository": "vercel-labs/ui",
+      "status": "active",
+      "directTags": [
+        "access",
+        "ai",
+        "component",
+        "headless"
       ]
     },
     {
@@ -37918,7 +38415,7 @@
       "slug": "unifont",
       "name": "unifont",
       "description": "Framework agnostic tools for accessing data from font CDNs and providers",
-      "repository": "unjs/unifont",
+      "repository": "made-in-common/unifont",
       "status": "active",
       "directTags": [
         "font"
@@ -37972,9 +38469,9 @@
     },
     {
       "slug": "unlayer-elements",
-      "name": "Unlayer Elements",
+      "name": "Hyper Elements",
       "description": "Write once in React. Render emails, web pages, and PDFs from the same component tree.",
-      "repository": "unlayer/elements",
+      "repository": "hyper-elements/hyper-elements",
       "status": "active",
       "directTags": [
         "email",
@@ -40736,6 +41233,17 @@
       ]
     },
     {
+      "slug": "workhorse",
+      "name": "Workhorse",
+      "description": "Durable task queue for PostgreSQL with checkpoints and multi-language workers",
+      "repository": "stablemates/workhorse",
+      "status": "active",
+      "directTags": [
+        "queue",
+        "sql"
+      ]
+    },
+    {
       "slug": "workly",
       "name": "Workly",
       "description": "A really simple way to move a stand-alone function/class to a web worker.",
@@ -40831,6 +41339,17 @@
       "directTags": [
         "react",
         "ssg"
+      ]
+    },
+    {
+      "slug": "x18n",
+      "name": "x18n",
+      "description": "Universal toolkits for linting, viewing and managing i18n for any frameworks.",
+      "repository": "x18n-dev/x18n",
+      "status": "active",
+      "directTags": [
+        "i18n",
+        "lint"
       ]
     },
     {
@@ -41400,6 +41919,16 @@
       "status": "active",
       "directTags": [
         "chart"
+      ]
+    },
+    {
+      "slug": "zikojs",
+      "name": "ZikoJS",
+      "description": "JavaScript UI framework built around composable modules, with hyperscript and JSX authoring, routing and math utilities",
+      "repository": "zikojs/ziko",
+      "status": "active",
+      "directTags": [
+        "framework"
       ]
     },
     {
