@@ -590,6 +590,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@modelcontextprotocol/server':
+        specifier: ^2.6.0
+        version: 2.6.0
       '@repo/api':
         specifier: workspace:*
         version: link:../../packages/api
@@ -650,12 +653,15 @@ importers:
       lucide-react:
         specifier: 0.428.0
         version: 0.428.0(react@19.2.8)
+      mcp-handler:
+        specifier: ^2.6.0
+        version: 2.6.0(@modelcontextprotocol/server@2.6.0)(@opentelemetry/api@1.9.1)(next@16.4.5(@babel/core@7.29.20(supports-color@8.1.1))(@opentelemetry/api@1.9.1)(@playwright/test@1.47.2)(@types/node@24.12.3)(babel-plugin-macros@3.1.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))
       mingo:
         specifier: 6.4.15
         version: 6.4.15
       next:
         specifier: 'catalog:'
-        version: 16.4.5(@babel/core@7.29.20(supports-color@8.1.1))(@playwright/test@1.47.2)(@types/node@24.12.3)(babel-plugin-macros@3.1.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        version: 16.4.5(@babel/core@7.29.20(supports-color@8.1.1))(@opentelemetry/api@1.9.1)(@playwright/test@1.47.2)(@types/node@24.12.3)(babel-plugin-macros@3.1.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       next-themes:
         specifier: ^0.4.6
         version: 0.4.6(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -712,7 +718,7 @@ importers:
         version: 5.1.3(supports-color@8.1.1)(typescript@5.9.2)(vite@6.4.6(@types/node@24.12.3)(jiti@2.6.1)(lightningcss@1.30.2)(terser@5.51.4)(tsx@4.20.5)(yaml@2.6.1))
       vitest:
         specifier: ^4.1.11
-        version: 4.1.11(@types/node@24.12.3)(jsdom@16.7.0(supports-color@8.1.1))(msw@2.12.0(@types/node@24.12.3)(typescript@5.9.2))(vite@6.4.6(@types/node@24.12.3)(jiti@2.6.1)(lightningcss@1.30.2)(terser@5.51.4)(tsx@4.20.5)(yaml@2.6.1))
+        version: 4.1.11(@opentelemetry/api@1.9.1)(@types/node@24.12.3)(jsdom@16.7.0(supports-color@8.1.1))(msw@2.12.0(@types/node@24.12.3)(typescript@5.9.2))(vite@6.4.6(@types/node@24.12.3)(jiti@2.6.1)(lightningcss@1.30.2)(terser@5.51.4)(tsx@4.20.5)(yaml@2.6.1))
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -2513,6 +2519,10 @@ packages:
   '@jridgewell/trace-mapping@0.3.30':
     resolution: {integrity: sha512-GQ7Nw5G2lTu/BtHTKfXhKHok2WGetd4XYcVKGx00SjAk8GMwgJM3zr6zORiPGuOE+/vkc90KtTosSSvaCjKb2Q==}
 
+  '@modelcontextprotocol/core@2.6.0':
+    resolution: {integrity: sha512-FQ6rdYfD52Nn+wQCUYi+QpHNvFfiBobEcWyUYsWCo4gbmwHoaDwaTTjRQccRW7d4MtfQgdG1JlNlkGh5OzR5bA==}
+    engines: {node: '>=20'}
+
   '@modelcontextprotocol/sdk@1.21.0':
     resolution: {integrity: sha512-YFBsXJMFCyI1zP98u7gezMFKX4lgu/XpoZJk7ufI6UlFKXLj2hAMUuRlQX/nrmIPOmhRrG6tw2OQ2ZA/ZlXYpQ==}
     engines: {node: '>=18'}
@@ -2530,6 +2540,10 @@ packages:
     peerDependenciesMeta:
       '@cfworker/json-schema':
         optional: true
+
+  '@modelcontextprotocol/server@2.6.0':
+    resolution: {integrity: sha512-pNAHpwuJ7EhB70XxG3EQOiRSe7/LMA70OaHzK38xnoUaSl/tVxTlqE2OR3fHDcwJsPyS6wNqLMlT4pvWiG7iFg==}
+    engines: {node: '>=20'}
 
   '@molt/command@0.9.0':
     resolution: {integrity: sha512-1JI8dAlpqlZoXyKWVQggX7geFNPxBpocHIXQCsnxDjKy+3WX4SGyZVJXuLlqRRrX7FmQCuuMAfx642ovXmPA9g==}
@@ -2742,6 +2756,10 @@ packages:
 
   '@open-draft/until@2.1.0':
     resolution: {integrity: sha512-U69T3ItWHvLwGg5eJ0n3I62nWuE6ilHlmz7zM0npLBRvPRd7e6NYmg54vvRtP5mZG7kZqZCFVdsTWo7BPtBujg==}
+
+  '@opentelemetry/api@1.9.1':
+    resolution: {integrity: sha512-gLyJlPHPZYdAk1JENA9LeHejZe1Ti77/pTeFm/nMXmQH/HFZlcS/O2XJB+L8fkbrNSqhdtlvjBVjxwUYanNH5Q==}
+    engines: {node: '>=8.0.0'}
 
   '@optique/core@1.3.0':
     resolution: {integrity: sha512-Mg0onYl6TswC2+BGkTIycltIQ/rFzPfu6g6LcxT63wXiu8MiyK7xoXnoRmmQGPHv+gJ3qFvl4gc/q1C8bMpdew==}
@@ -6780,6 +6798,23 @@ packages:
     resolution: {integrity: sha512-/IXtbwEk5HTPyEwyKX6hGkYXxM9nbj64B+ilVJnC/R6B0pH5G4V3b0pVbL7DBj4tkhBAppbQUlf6F6Xl9LHu1g==}
     engines: {node: '>= 0.4'}
 
+  mcp-handler@2.6.0:
+    resolution: {integrity: sha512-grwaxj2a0UjTEhXgNxOepNiIc4DebrGFTK/Db3Jz+i6Y2o+YW8TvjjoZW/VWgS1vc+0qAau5tx4R+6Hb6Edp9w==}
+    engines: {node: '>=20'}
+    hasBin: true
+    peerDependencies:
+      '@modelcontextprotocol/server': ^2.0.0
+      '@opentelemetry/api': ^1.9.0
+      '@vercel/otel': ^2.0.0
+      next: '>=13.0.0'
+    peerDependenciesMeta:
+      '@opentelemetry/api':
+        optional: true
+      '@vercel/otel':
+        optional: true
+      next:
+        optional: true
+
   mdn-data@2.0.14:
     resolution: {integrity: sha512-dn6wd0uw5GsdswPFfsgMp5NSB0/aDe6fK94YJV/AJDYXL6HVLWBsxeq7js7Ad+mU2K9LAlwpk6kN2D5mwCPVow==}
 
@@ -10640,6 +10675,10 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
 
+  '@modelcontextprotocol/core@2.6.0':
+    dependencies:
+      zod: 4.6.7
+
   '@modelcontextprotocol/sdk@1.21.0(supports-color@8.1.1)':
     dependencies:
       ajv: 8.17.1
@@ -10675,6 +10714,12 @@ snapshots:
       zod-to-json-schema: 3.24.6(zod@3.25.76)
     transitivePeerDependencies:
       - supports-color
+
+  '@modelcontextprotocol/server@2.6.0':
+    dependencies:
+      '@modelcontextprotocol/core': 2.6.0
+      '@opentelemetry/api': 1.9.1
+      zod: 4.6.7
 
   '@molt/command@0.9.0':
     dependencies:
@@ -10911,6 +10956,8 @@ snapshots:
       outvariant: 1.4.3
 
   '@open-draft/until@2.1.0': {}
+
+  '@opentelemetry/api@1.9.1': {}
 
   '@optique/core@1.3.0': {}
 
@@ -15233,6 +15280,15 @@ snapshots:
 
   math-intrinsics@1.1.0: {}
 
+  mcp-handler@2.6.0(@modelcontextprotocol/server@2.6.0)(@opentelemetry/api@1.9.1)(next@16.4.5(@babel/core@7.29.20(supports-color@8.1.1))(@opentelemetry/api@1.9.1)(@playwright/test@1.47.2)(@types/node@24.12.3)(babel-plugin-macros@3.1.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)):
+    dependencies:
+      '@modelcontextprotocol/server': 2.6.0
+      chalk: 5.3.0
+      commander: 11.1.0
+    optionalDependencies:
+      '@opentelemetry/api': 1.9.1
+      next: 16.4.5(@babel/core@7.29.20(supports-color@8.1.1))(@opentelemetry/api@1.9.1)(@playwright/test@1.47.2)(@types/node@24.12.3)(babel-plugin-macros@3.1.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+
   mdn-data@2.0.14: {}
 
   media-typer@1.1.0: {}
@@ -15411,6 +15467,33 @@ snapshots:
     dependencies:
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
+
+  next@16.4.5(@babel/core@7.29.20(supports-color@8.1.1))(@opentelemetry/api@1.9.1)(@playwright/test@1.47.2)(@types/node@24.12.3)(babel-plugin-macros@3.1.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8):
+    dependencies:
+      '@next/env': 16.4.5
+      '@swc/helpers': 0.5.23
+      baseline-browser-mapping: 2.11.45
+      caniuse-lite: 1.0.30001754
+      postcss: 8.5.23
+      react: 19.2.8
+      react-dom: 19.2.8(react@19.2.8)
+      styled-jsx: 5.1.6(@babel/core@7.29.20(supports-color@8.1.1))(babel-plugin-macros@3.1.0)(react@19.2.8)
+    optionalDependencies:
+      '@next/swc-darwin-arm64': 16.4.5
+      '@next/swc-darwin-x64': 16.4.5
+      '@next/swc-linux-arm64-gnu': 16.4.5
+      '@next/swc-linux-arm64-musl': 16.4.5
+      '@next/swc-linux-x64-gnu': 16.4.5
+      '@next/swc-linux-x64-musl': 16.4.5
+      '@next/swc-win32-arm64-msvc': 16.4.5
+      '@next/swc-win32-x64-msvc': 16.4.5
+      '@opentelemetry/api': 1.9.1
+      '@playwright/test': 1.47.2
+      sharp: 0.35.5(@types/node@24.12.3)
+    transitivePeerDependencies:
+      - '@babel/core'
+      - '@types/node'
+      - babel-plugin-macros
 
   next@16.4.5(@babel/core@7.29.20(supports-color@8.1.1))(@playwright/test@1.47.2)(@types/node@24.12.3)(babel-plugin-macros@3.1.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8):
     dependencies:
@@ -17198,7 +17281,7 @@ snapshots:
       tsx: 4.20.5
       yaml: 2.6.1
 
-  vitest@4.1.11(@types/node@24.12.3)(jsdom@16.7.0(supports-color@8.1.1))(msw@2.12.0(@types/node@24.12.3)(typescript@5.9.2))(vite@6.4.6(@types/node@24.12.3)(jiti@2.6.1)(lightningcss@1.30.2)(terser@5.51.4)(tsx@4.20.5)(yaml@2.6.1)):
+  vitest@4.1.11(@opentelemetry/api@1.9.1)(@types/node@24.12.3)(jsdom@16.7.0(supports-color@8.1.1))(msw@2.12.0(@types/node@24.12.3)(typescript@5.9.2))(vite@6.4.6(@types/node@24.12.3)(jiti@2.6.1)(lightningcss@1.30.2)(terser@5.51.4)(tsx@4.20.5)(yaml@2.6.1)):
     dependencies:
       '@vitest/expect': 4.1.11
       '@vitest/mocker': 4.1.11(msw@2.12.0(@types/node@24.12.3)(typescript@5.9.2))(vite@6.4.6(@types/node@24.12.3)(jiti@2.6.1)(lightningcss@1.30.2)(terser@5.51.4)(tsx@4.20.5)(yaml@2.6.1))
@@ -17221,6 +17304,7 @@ snapshots:
       vite: 6.4.6(@types/node@24.12.3)(jiti@2.6.1)(lightningcss@1.30.2)(terser@5.51.4)(tsx@4.20.5)(yaml@2.6.1)
       why-is-node-running: 2.3.0
     optionalDependencies:
+      '@opentelemetry/api': 1.9.1
       '@types/node': 24.12.3
       jsdom: 16.7.0(supports-color@8.1.1)
     transitivePeerDependencies:

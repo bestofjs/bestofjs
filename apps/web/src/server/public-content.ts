@@ -1,6 +1,7 @@
 import {
   ADD_PROJECT_REQUEST_URL,
   ISSUE_TRACKER_URL,
+  MCP_URL,
   OPEN_COLLECTIVE_URL,
   SPONSOR_URL,
 } from "@/config/site";
@@ -46,6 +47,42 @@ export const publicContent = {
     ],
     closing: "Thank you for your support. We are all made of stars!",
     signature: "Michael Rambeau",
+    mcp: {
+      title: "MCP",
+      introduction:
+        "Connect Best of JS to your coding agent to find web development tools and compare their recent GitHub star growth. Try asking “Which React form libraries gained the most stars in the last 30 days?”",
+      connection: "Use Streamable HTTP. No API key is required.",
+      url: MCP_URL,
+      clients: [
+        {
+          title: "Claude",
+          instructions:
+            "In Claude, open Settings → Connectors and add the endpoint as a custom connector. In Claude Code, run the command below.",
+          language: "sh",
+          snippet: `claude mcp add --transport http bestofjs ${MCP_URL}`,
+        },
+        {
+          title: "Cursor",
+          instructions: "Add the server to ~/.cursor/mcp.json.",
+          language: "json",
+          snippet: JSON.stringify(
+            { mcpServers: { bestofjs: { url: MCP_URL } } },
+            null,
+            2,
+          ),
+        },
+        {
+          title: "VS Code",
+          instructions: "Add the server to .vscode/mcp.json in your workspace.",
+          language: "json",
+          snippet: JSON.stringify(
+            { servers: { bestofjs: { type: "http", url: MCP_URL } } },
+            null,
+            2,
+          ),
+        },
+      ],
+    },
   },
   privacy: {
     title: "Privacy",

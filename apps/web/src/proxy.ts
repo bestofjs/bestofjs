@@ -25,6 +25,11 @@ const markdownPages = [
 export function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname.replace(/\/$/, "") || "/";
   const decodedPath = decodePathname(path).replace(/\/$/, "") || "/";
+  if (decodedPath === "/mcp") {
+    return isMainApp
+      ? continueRouting(request)
+      : new NextResponse(null, { status: 404 });
+  }
   if (decodedPath.split("/").includes("markdown")) {
     return isMainApp
       ? markdownNotFound()

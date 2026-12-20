@@ -4,6 +4,8 @@ import { describe, expect, it, vi } from "vitest";
 const app = vi.hoisted(() => ({ isMainApp: true }));
 vi.mock("@/config/apps", () => app);
 
+import { GET as getAboutMarkdown } from "@/app/about/markdown/route";
+import { MCP_URL } from "@/config/site";
 import { proxy } from "@/proxy";
 
 import { prefersMarkdown } from "./accept";
@@ -43,6 +45,23 @@ describe("public routing", () => {
         "x-middleware-rewrite",
       ),
     ).toBe("https://bestofjs.org/projects/markdown?tags=react&tags=vue&page=2");
+  });
+  it("serves client setup in both public Markdown forms of About", async () => {
+    for (const req of [
+      request("/about.md"),
+      request("/about", { accept: "text/markdown" }),
+    ]) {
+      expect(proxy(req).headers.get("x-middleware-rewrite")).toBe(
+        "https://bestofjs.org/about/markdown",
+      );
+    }
+    const markdown = await getAboutMarkdown().text();
+    expect(markdown).toContain("## MCP\n");
+    expect(markdown).toContain(
+      `claude mcp add --transport http bestofjs ${MCP_URL}`,
+    );
+    expect(markdown).toContain("~/.cursor/mcp.json");
+    expect(markdown).toContain(".vscode/mcp.json");
   });
   it("returns Markdown 404 for unknown suffix and direct internal routes", () => {
     for (const path of [
@@ -88,6 +107,7 @@ describe("public routing", () => {
         "/index.md",
         "/llms.txt",
         "/llms%2etxt",
+        "/mcp",
         "/markdown",
         "/projects/markdown",
         "/projects/%6darkdown",
@@ -101,6 +121,21 @@ describe("public routing", () => {
           "x-middleware-rewrite",
         ),
       ).toBe(false);
+    } finally {
+      app.isMainApp = true;
+    }
+  });
+
+  it("routes MCP POSTs only on the main deployment", () => {
+    const request = new NextRequest("https://bestofjs.org/mcp", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+    });
+    expect(proxy(request).headers.get("x-middleware-next")).toBe("1");
+    app.isMainApp = false;
+    try {
+      expect(proxy(request).status).toBe(404);
     } finally {
       app.isMainApp = true;
     }

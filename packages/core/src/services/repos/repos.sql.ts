@@ -11,6 +11,7 @@ import {
 
 import { hallOfFame } from "../hall-of-fame/hall-of-fame.sql";
 import { projects } from "../projects/projects.sql";
+import { repoTrends } from "../repo-trends/repo-trends.sql";
 import { snapshots } from "../snapshots/snapshots.sql";
 
 export const repos = pgTable(
@@ -49,6 +50,7 @@ export const repos = pgTable(
 export const reposRelations = relations(repos, ({ many, one }) => ({
   projects: many(projects),
   snapshots: many(snapshots),
+  trends: one(repoTrends),
   hallOfFameMember: one(hallOfFame, {
     fields: [repos.owner],
     references: [hallOfFame.username],

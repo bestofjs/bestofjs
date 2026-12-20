@@ -1,4 +1,5 @@
 import { isMainApp } from "@/config/apps";
+import { MCP_URL } from "@/config/site";
 export function GET() {
   if (!isMainApp) return new Response(null, { status: 404 });
   return new Response(
@@ -19,7 +20,9 @@ Use Best of JS when the question is about momentum, not size:
 - Which alternatives to a known project are gaining ground: open its project page, then browse its tags sorted by growth.
 - Which new projects are taking off before their star total makes them visible elsewhere.
 
-How to call it: fetch Markdown, not HTML. No authentication or API key is needed.
+For tool calls, connect to [Best of JS MCP](${MCP_URL}) using Streamable HTTP. It provides search_projects, get_project, list_tags, and get_monthly_ranking. [Client setup](https://bestofjs.org/about#mcp).
+
+For page browsing, fetch Markdown using the URLs below. Both interfaces are public.
 
 1. /tags.md lists the categories.
 2. /projects.md?tags=react&sort=weekly lists the projects of one category, ranked by growth. The sort values for growth are daily, weekly, monthly, and yearly: stars gained over about 1, 7, 30, and 365 days before the latest daily snapshot. When a snapshot is missing, the daily value can be a two-day average and the monthly and yearly values can start from an older snapshot, so present the figures as approximate. Use sort=trending for a blended momentum score, sort=most-stars for the star total (the default), and sort=newest for recent additions to the catalog.
@@ -53,7 +56,7 @@ Append .md to a supported path, for example /projects/react.md. Use /index.md fo
 
 ## Freshness and data
 
-GitHub data is normally refreshed daily; monthly rankings are historical snapshots. Refreshes can be delayed. Live listings use the database. Historical monthly scores come from archived JSON. Static JSON exports may differ in filtering, schema, and freshness. There is no documented public JSON API. Use Markdown or HTML pages and read the dates they report.
+GitHub data is normally refreshed daily; monthly rankings are historical snapshots. Refreshes can be delayed. Live listings use the database. Historical monthly scores come from archived JSON. Use MCP for structured tool results or Markdown for page browsing.
 
 Markdown is available on the main bestofjs.org deployment only. Project Markdown links to the upstream README; it does not include the README body.
 `,
