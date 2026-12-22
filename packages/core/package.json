@@ -37,7 +37,7 @@
     "dotenv-cli": "catalog:",
     "drizzle-kit": "^0.31.4",
     "drizzle-orm": "^0.45.2",
-    "es-toolkit": "^1.39.10",
+    "es-toolkit": "^1.53.1",
     "is-absolute-url": "^4.0.1",
     "luxon": "^3.7.1",
     "nanoid": "^5.1.16",
