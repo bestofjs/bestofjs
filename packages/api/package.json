@@ -19,7 +19,7 @@
     "date-fns": "^4.1.0",
     "debug": "^4.3.7",
     "emoji-regex": "^10.3.0",
-    "es-toolkit": "^1.31.0",
+    "es-toolkit": "^1.53.1",
     "graphql-request": "^7.0.1"
   },
   "devDependencies": {
