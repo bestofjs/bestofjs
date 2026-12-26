@@ -6,12 +6,18 @@ Requirement: `pg_dump` / `psql` (the PostgreSQL client tools).
 
 ## Backup
 
-Generate a new `db-backup/<year>/backup-NNN.sql` dump from the database referenced by `POSTGRES_URL`:
+Generate a new `db-backup/<year>/backup-NNN.sql` dump from the database referenced by `POSTGRES_URL_UNPOOLED`:
 
 ```sh
 pnpm backup
 # or: NODE_ENV=production bun run ./apps/backend/src/backup/make-backup.ts
 ```
+
+`POSTGRES_URL_UNPOOLED` must be Neon's direct connection string (no `-pooler` in
+the hostname). `pg_dump` empties `search_path` on its connection; through the
+pooler, that connection is reused by the web app and Vercel builds, whose
+queries then fail with `relation "projects" does not exist`. See
+[Neon's docs](https://neon.com/docs/connect/connection-pooling).
 
 Dumps are taken with `pg_dump --no-owner --no-privileges`, so they omit
 `OWNER`/`GRANT`/`REVOKE`/`ALTER DEFAULT PRIVILEGES` clauses. This makes them
