@@ -143,7 +143,7 @@ export function getWhereClauseSearchByTag(db: DB, tagCodes: string[]) {
       .innerJoin(tags, eq(tagClosure.ancestorId, tags.id))
       .where(inArray(tags.code, tagCodes))
       .groupBy(projectsToTags.projectId)
-      .having(sql`count(distinct ${tags.code}) = ${tagCodes.length}`),
+      .having(sql`count(distinct ${tags.code}) = ${new Set(tagCodes).size}`),
   );
 }
 

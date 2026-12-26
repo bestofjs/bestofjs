@@ -38,20 +38,22 @@ The endpoint is public and read-only. `/llms.txt` links to client setup on the
 
 | Tool | Inputs | Result |
 | --- | --- | --- |
-| `search_projects` | Optional `query`, `tags` (array of tag codes), `sort`, `page` | 30 projects per page, `page`, `total`, and `nextPage` (null at the end or at page 50) |
-| `get_project` | `slug` | Project summary plus description, website URL, and npm packages |
-| `list_tags` | Optional `query` | Tag codes, names, and project counts |
+| `search_projects` | Optional `query`, `tags` (array of tag codes), `sort`, `scope`, `page` | 30 projects per page, `page`, `total`, and `nextPage` (null at the end or at page 50) |
+| `get_project` | `slug` | Project summary plus npm packages |
+| `list_tags` | Optional `query` | Tag codes, names, and project counts (inactive projects included) |
 | `get_monthly_ranking` | `year`, `month` | Up to 50 projects ordered by `starsAddedInMonth` for a completed calendar month |
 
-All project results include the slug, name, Best of JS and repository URLs, tag
-codes and names, total stars, and daily, weekly, monthly, and yearly
+All project results include the slug, name, description, Best of JS, repository,
+and website URLs, tag codes and names, total stars, and daily, weekly, monthly, and yearly
 `starGrowth`. Project detail and search use the same repository trend data.
 Unavailable rolling growth is null, including for repositories no longer
 tracked. Archived `starsAddedInMonth` is
 the gain for the requested calendar month. Rolling growth and star totals in
 those results come from the current catalog.
 
-Search accepts the same sorts, defaults, and tag filters as `/projects`.
+Search accepts the same sorts, scopes, defaults, and tag filters as `/projects`:
+`scope: "active"` (default) hides inactive projects, `"all"` includes them, and
+a text `query` always searches the full catalog.
 For example, use `tags: ["react", "form"]` and `sort: "monthly"` to discover React
 form libraries by rolling 30-day growth. Both interfaces call the same cached
 listing loader with the same parsed state. The details, tags, and ranking tools

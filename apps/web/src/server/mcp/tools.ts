@@ -44,8 +44,10 @@ const growthSchema = z.object({
 const projectSchema = z.object({
   slug: z.string(),
   name: z.string(),
+  description: z.string(),
   url: z.url().describe("Best of JS project page"),
   repositoryUrl: z.url(),
+  websiteUrl: z.string().nullable(),
   tags: z.array(tagSchema),
   stars: z.number().int().nullable(),
   starGrowth: growthSchema.describe(
@@ -58,12 +60,18 @@ export function registerTools(server: McpServer) {
     "search_projects",
     {
       description:
-        "Find web development tools and libraries in the curated catalog. Filter by tag codes from list_tags and use daily, weekly, monthly, or yearly to compare recent star growth. Defaults to most-stars and returns 30 projects per page.",
+        "Find web development tools and libraries in the curated catalog, and compare their recent star growth with the daily, weekly, monthly, or yearly sort. Use it for momentum and discovery, not for a single repository's star total, security audits, or API documentation. Filter by tag codes from list_tags; projects must match all tags. Inactive projects are hidden unless scope is all; a text query always searches the full catalog. Defaults to most-stars and returns 30 projects per page.",
       annotations,
       inputSchema: z.strictObject({
         query: querySchema,
         tags: z.array(tagCodeSchema.max(64)).max(10).optional(),
         sort: trendsSortKeySchema.optional(),
+        scope: z
+          .enum(["active", "all"])
+          .optional()
+          .describe(
+            "active (default) hides inactive projects; all includes them. Ignored when query is set.",
+          ),
         page: z.number().int().min(1).max(MAX_PAGE).optional(),
       }),
       outputSchema: z.object({
@@ -99,8 +107,6 @@ export function registerTools(server: McpServer) {
       inputSchema: z.strictObject({ slug: projectSlugSchema.max(100) }),
       outputSchema: z.object({
         project: projectSchema.extend({
-          description: z.string(),
-          websiteUrl: z.string().nullable(),
           packages: z.array(z.object({ name: z.string(), url: z.url() })),
         }),
       }),
@@ -114,12 +120,12 @@ export function registerTools(server: McpServer) {
           project: {
             ...summarizeProject({
               ...project,
+              description: getProjectDescription(project),
+              url: getProjectURL(project),
               full_name,
               stars: trends?.stars ?? stars,
               trends: trends ?? {},
             }),
-            description: getProjectDescription(project),
-            websiteUrl: getProjectURL(project) || null,
             packages: project.packages.map(({ name }) => ({
               name,
               url: `https://www.npmjs.com/package/${name}`,
@@ -133,7 +139,7 @@ export function registerTools(server: McpServer) {
     "list_tags",
     {
       description:
-        "Find catalog categories and their project counts. Search by category name, code, or description, then pass the returned codes to search_projects.",
+        "Find catalog categories and their project counts. Search by category name, code, or description, then pass the returned codes to search_projects. Counts include inactive projects; use scope all in search_projects to list them.",
       annotations,
       inputSchema: z.strictObject({ query: querySchema }),
       outputSchema: z.object({
@@ -197,17 +203,21 @@ export function registerTools(server: McpServer) {
 function summarizeProject(project: {
   slug: string;
   name: string;
+  description: string;
+  url: string | null;
   full_name: string;
   tags: z.infer<typeof tagSchema>[];
   stars: number | null;
   trends: Partial<z.infer<typeof growthSchema>>;
 }): z.infer<typeof projectSchema> {
-  const { slug, name, full_name, tags, stars, trends } = project;
+  const { slug, name, description, full_name, tags, stars, trends } = project;
   return {
     slug,
     name,
+    description,
     url: `${APP_CANONICAL_URL}/projects/${encodeURIComponent(slug)}`,
     repositoryUrl: `https://github.com/${full_name}`,
+    websiteUrl: project.url || null,
     tags: tags.map(({ code, name }) => ({ code, name })),
     stars,
     starGrowth: {
