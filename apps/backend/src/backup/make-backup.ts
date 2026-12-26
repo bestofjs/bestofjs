@@ -8,8 +8,11 @@ main();
 
 /** Backup the database in `db-backup` folder at the root of the monorepo */
 async function main() {
-  const url = process.env.POSTGRES_URL;
-  if (!url) throw new Error("Missing POSTGRES_URL environment variable");
+  // Direct connection required: `pg_dump` empties `search_path`, and Neon's pooler
+  // would pass that connection on to other clients, breaking their queries.
+  const url = process.env.POSTGRES_URL_UNPOOLED;
+  if (!url)
+    throw new Error("Missing POSTGRES_URL_UNPOOLED environment variable");
   const nextBackupFilename = getNextBackupFilename();
   console.log(nextBackupFilename);
 
