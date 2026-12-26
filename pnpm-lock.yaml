@@ -240,13 +240,13 @@ importers:
         version: 5.1.16
       next:
         specifier: 'catalog:'
-        version: 16.4.5(@babel/core@7.29.20(supports-color@8.1.1))(@playwright/test@1.47.2)(@types/node@24.12.3)(babel-plugin-macros@3.1.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        version: 16.4.5(@babel/core@7.29.20(supports-color@8.1.1))(@opentelemetry/api@1.9.1)(@playwright/test@1.47.2)(@types/node@24.12.3)(babel-plugin-macros@3.1.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       next-themes:
         specifier: ^0.4.4
         version: 0.4.6(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       nuqs:
         specifier: ^2.7.1
-        version: 2.7.1(next@16.4.5(@babel/core@7.29.20(supports-color@8.1.1))(@types/node@24.12.3)(babel-plugin-macros@3.1.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)
+        version: 2.7.1(next@16.4.5(@babel/core@7.29.20(supports-color@8.1.1))(@opentelemetry/api@1.9.1)(@types/node@24.12.3)(babel-plugin-macros@3.1.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8)
       pretty-bytes:
         specifier: ^6.1.1
         version: 6.1.1
@@ -780,7 +780,7 @@ importers:
         version: 0.31.4(supports-color@8.1.1)
       drizzle-orm:
         specifier: ^0.45.2
-        version: 0.45.2(@neondatabase/serverless@0.9.5)(@types/pg@8.11.6)(bun-types@1.2.21(@types/react@17.0.62))(postgres@3.4.9)
+        version: 0.45.2(@neondatabase/serverless@0.9.5)(@opentelemetry/api@1.9.1)(@types/pg@8.11.6)(bun-types@1.2.21(@types/react@17.0.62))(postgres@3.4.9)
       es-toolkit:
         specifier: ^1.53.1
         version: 1.53.1
@@ -816,8 +816,8 @@ packages:
     resolution: {integrity: sha512-1Yjs2SvM8TflER/OD3cOjhWWOZb58A2t7wpE2S9XfBYTiIl+XFhQG2bjy4Pu1I+EAlCNUzRDYDdFwFYUKvXcIA==}
     engines: {node: '>=0.10.0'}
 
-  '@adobe/css-tools@4.2.0':
-    resolution: {integrity: sha512-E09FiIft46CmH5Qnjb0wsW54/YQd69LsxeKUOWawmws1XWvyFGURnAChH0mlr7YPFR1ofwvUQfcL0J3lMxXqPA==}
+  '@adobe/css-tools@4.5.0':
+    resolution: {integrity: sha512-6OzddxPio9UiWTCemp4N8cYLV2ZN1ncRnV1cVGtve7dhPOtRkleRyx32GQCYSwDYgaHU3USMm84tNsvKzRCa1Q==}
 
   '@alloc/quick-lru@5.2.0':
     resolution: {integrity: sha512-UrcABB+4bUrFABwbluTIBErXwvbsU/V7TZWfmbgJfbkwiBuziS9gxdODUyuiecfdGQ85jglMW6juS3+z5TsKLw==}
@@ -8900,7 +8900,7 @@ snapshots:
 
   '@aashutoshrathi/word-wrap@1.2.6': {}
 
-  '@adobe/css-tools@4.2.0': {}
+  '@adobe/css-tools@4.5.0': {}
 
   '@alloc/quick-lru@5.2.0': {}
 
@@ -12289,7 +12289,7 @@ snapshots:
 
   '@testing-library/jest-dom@5.17.0':
     dependencies:
-      '@adobe/css-tools': 4.2.0
+      '@adobe/css-tools': 4.5.0
       '@babel/runtime': 7.22.6
       '@types/testing-library__jest-dom': 5.14.9
       aria-query: 5.3.0
@@ -13510,9 +13510,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  drizzle-orm@0.45.2(@neondatabase/serverless@0.9.5)(@types/pg@8.11.6)(bun-types@1.2.21(@types/react@17.0.62))(postgres@3.4.9):
+  drizzle-orm@0.45.2(@neondatabase/serverless@0.9.5)(@opentelemetry/api@1.9.1)(@types/pg@8.11.6)(bun-types@1.2.21(@types/react@17.0.62))(postgres@3.4.9):
     optionalDependencies:
       '@neondatabase/serverless': 0.9.5
+      '@opentelemetry/api': 1.9.1
       '@types/pg': 8.11.6
       bun-types: 1.2.21(@types/react@17.0.62)
       postgres: 3.4.9
@@ -15518,32 +15519,6 @@ snapshots:
       - '@types/node'
       - babel-plugin-macros
 
-  next@16.4.5(@babel/core@7.29.20(supports-color@8.1.1))(@playwright/test@1.47.2)(@types/node@24.12.3)(babel-plugin-macros@3.1.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8):
-    dependencies:
-      '@next/env': 16.4.5
-      '@swc/helpers': 0.5.23
-      baseline-browser-mapping: 2.11.45
-      caniuse-lite: 1.0.30001754
-      postcss: 8.5.23
-      react: 19.2.8
-      react-dom: 19.2.8(react@19.2.8)
-      styled-jsx: 5.1.6(@babel/core@7.29.20(supports-color@8.1.1))(babel-plugin-macros@3.1.0)(react@19.2.8)
-    optionalDependencies:
-      '@next/swc-darwin-arm64': 16.4.5
-      '@next/swc-darwin-x64': 16.4.5
-      '@next/swc-linux-arm64-gnu': 16.4.5
-      '@next/swc-linux-arm64-musl': 16.4.5
-      '@next/swc-linux-x64-gnu': 16.4.5
-      '@next/swc-linux-x64-musl': 16.4.5
-      '@next/swc-win32-arm64-msvc': 16.4.5
-      '@next/swc-win32-x64-msvc': 16.4.5
-      '@playwright/test': 1.47.2
-      sharp: 0.35.5(@types/node@24.12.3)
-    transitivePeerDependencies:
-      - '@babel/core'
-      - '@types/node'
-      - babel-plugin-macros
-
   no-case@3.0.4:
     dependencies:
       lower-case: 2.0.2
@@ -15598,12 +15573,12 @@ snapshots:
 
   numeral@1.5.6: {}
 
-  nuqs@2.7.1(next@16.4.5(@babel/core@7.29.20(supports-color@8.1.1))(@types/node@24.12.3)(babel-plugin-macros@3.1.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8):
+  nuqs@2.7.1(next@16.4.5(@babel/core@7.29.20(supports-color@8.1.1))(@opentelemetry/api@1.9.1)(@types/node@24.12.3)(babel-plugin-macros@3.1.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react@19.2.8):
     dependencies:
       '@standard-schema/spec': 1.0.0
       react: 19.2.8
     optionalDependencies:
-      next: 16.4.5(@babel/core@7.29.20(supports-color@8.1.1))(@playwright/test@1.47.2)(@types/node@24.12.3)(babel-plugin-macros@3.1.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      next: 16.4.5(@babel/core@7.29.20(supports-color@8.1.1))(@opentelemetry/api@1.9.1)(@playwright/test@1.47.2)(@types/node@24.12.3)(babel-plugin-macros@3.1.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
 
   nwsapi@2.2.7: {}
 
