@@ -20,6 +20,7 @@ This file explains routing and how to extend it.
 | Surface | `BESTOFJS_APP=main` | `BESTOFJS_APP=noai` |
 | --- | --- | --- |
 | `/llms.txt` | 200 | 404 |
+| `/mcp` | Stateless Streamable HTTP | 404 |
 | `*.md` / `Accept: text/markdown` | Negotiated | 404 |
 | Internal `/…/markdown` routes | Blocked at proxy (public use `.md` or Accept) | Plain 404 |
 | `robots.txt` | Allow + sitemap | `disallow: /` |
@@ -27,6 +28,44 @@ This file explains routing and how to extend it.
 Canonical URLs and the sitemap stay on bestofjs.org. The No AI host is for
 humans who want listings without AI-tagged projects. It is not a second agent
 endpoint.
+
+## MCP
+
+Connect an MCP client to `https://bestofjs.org/mcp` over Streamable HTTP.
+The endpoint is public and read-only. `/llms.txt` links to client setup on the
+[About page](https://bestofjs.org/about#mcp), which also provides setup in
+[Markdown](https://bestofjs.org/about.md#mcp).
+
+| Tool | Inputs | Result |
+| --- | --- | --- |
+| `search_projects` | Optional `query`, `tags` (array of tag codes), `sort`, `scope`, `page` | 30 projects per page, `page`, `total`, and `nextPage` (null at the end or at page 50) |
+| `get_project` | `slug` | Project summary plus npm packages |
+| `list_tags` | Optional `query` | Tag codes, names, and project counts (inactive projects included) |
+| `get_monthly_ranking` | `year`, `month` | Up to 50 projects ordered by `starsAddedInMonth` for a completed calendar month |
+
+All project results include the slug, name, description, Best of JS, repository,
+and website URLs, tag codes and names, total stars, and daily, weekly, monthly, and yearly
+`starGrowth`. Project detail and search use the same repository trend data.
+Unavailable rolling growth is null, including for repositories no longer
+tracked. Archived `starsAddedInMonth` is
+the gain for the requested calendar month. Rolling growth and star totals in
+those results come from the current catalog.
+
+Search accepts the same sorts, scopes, defaults, and tag filters as `/projects`:
+`scope: "active"` (default) hides inactive projects, `"all"` includes them, and
+a text `query` always searches the full catalog.
+For example, use `tags: ["react", "form"]` and `sort: "monthly"` to discover React
+form libraries by rolling 30-day growth. Both interfaces call the same cached
+listing loader with the same parsed state. The details, tags, and ranking tools
+also reuse the existing cached page loaders and their deployment-aware queries.
+
+The CDN does not cache MCP POST requests. The tools cap queries at 100
+characters, project search at 50 pages and 10 tag codes (64 characters each),
+and slugs at 100 characters. The Vercel WAF rule for the exact `/mcp` path
+starts in Log mode at 120 requests per IP per 60 seconds. After about a week
+of production traffic, tune the threshold for shared connector IPs and
+switch the rule to 429. Submit to MCP registries after verifying the live
+endpoint and enabling enforcement.
 
 ## How clients request Markdown
 

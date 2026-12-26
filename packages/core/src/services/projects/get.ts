@@ -85,6 +85,15 @@ export class ProjectService {
       with: {
         repo: {
           with: {
+            trends: {
+              columns: {
+                stars: true,
+                daily: true,
+                weekly: true,
+                monthly: true,
+                yearly: true,
+              },
+            },
             snapshots: {
               orderBy: asc(schema.snapshots.year),
               columns: {
