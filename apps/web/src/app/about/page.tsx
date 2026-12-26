@@ -26,7 +26,7 @@ export default function Page() {
       </p>
       <p>— {publicContent.about.signature}</p>
       {isMainApp && (
-        <section id="mcp" className="space-y-4">
+        <section id="mcp" className="scroll-mt-20 space-y-4">
           <h2 className="text-xl">{mcp.title}</h2>
           <p>{mcp.introduction}</p>
           <p>
