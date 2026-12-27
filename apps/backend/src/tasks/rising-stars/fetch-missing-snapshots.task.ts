@@ -1,7 +1,11 @@
 import { z } from "zod";
 
 import { ProjectService } from "@repo/core/services/projects";
-import { SnapshotsService, toDate } from "@repo/core/services/snapshots";
+import {
+  normalizeDate,
+  SnapshotsService,
+  toDate,
+} from "@repo/core/services/snapshots";
 
 import { createTask } from "@/task-runner";
 
@@ -27,17 +31,18 @@ export const fetchMissingSnapshotsTask = createTask({
     if (!project) throw new Error(`Project not found: ${slug}`);
 
     const { owner, name } = project.repo;
-    logger.debug(
-      `Fetching missing snapshots for ${owner}/${name} until ${project.createdAt}`,
-    );
+    logger.debug(`Fetching missing snapshots for ${owner}/${name}`);
 
-    const events = await fetchAllStargazers(owner, name, project.createdAt);
+    const events = await fetchAllStargazers(owner, name);
 
     logger.debug("Stargazer events found", events.length);
 
     const oneYearSnapshots = await getFirstSnapshotsOfTheMonth(events, year);
     const snapshots = oneYearSnapshots.filter(
-      (snapshot) => toDate(snapshot) > project.repo.created_at,
+      (snapshot) =>
+        toDate(snapshot) > project.repo.created_at &&
+        // The daily cron takes over from the (Tokyo) day the project was added
+        toDate(snapshot) < toDate(normalizeDate(project.createdAt)),
     );
 
     logger.debug(`${year} snapshots`, snapshots);
