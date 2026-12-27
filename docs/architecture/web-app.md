@@ -78,7 +78,7 @@ Projects are organized by tags that classify them into relevant categories, maki
 
 #### Tags excluded from rankings
 
-The home page and the `/trends/*` pages drop projects carrying any tag in `TAGS_EXCLUDED_FROM_RANKINGS` (`meta`, `learning`, `wildcard`, `ai-methodology`), via `findProjectsWithTrends()`'s `excludeTagCodes` option. The exclusion is editorial, not a quality signal: those projects are not libraries, so they would otherwise crowd out the ones a "Hot Projects" list exists to surface.
+The home page and the `/trends/*` pages drop projects carrying any tag in `TAGS_EXCLUDED_FROM_RANKINGS` (`meta`, `learning`, `wildcard`, `ai-methodology`, `skills`), via `findProjectsWithTrends()`'s `excludeTagCodes` option. The exclusion is editorial, not a quality signal: those projects are not libraries, so they would otherwise crowd out the ones a "Hot Projects" list exists to surface.
 
 The `/projects` listing does **not** apply it, so a "View full rankings »" link can land on a different top 5 than the card it came from — most visibly on the yearly window. That divergence is known and deliberate: silently removing projects at the scale of Immich or freeCodeCamp from the main listing, with no visible affordance saying so, would be worse than the mismatch.
 

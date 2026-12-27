@@ -12,4 +12,5 @@ export const TAGS_EXCLUDED_FROM_RANKINGS = [
   "learning",
   "wildcard",
   "ai-methodology",
+  "skills",
 ];

@@ -228,6 +228,8 @@ function filterProjects(entries: RisingStarsEntry[], categories: Category[]) {
     const count = category.count;
     const selectedEntries = entries
       .filter((entry) => !isExcludedFromRankings(entry))
+      .filter((entry) => hasNotOneOfTags(entry, category.excludedTags))
+      .filter((entry) => filterExcludeEntryBySlug(entry, category.excluded))
       .slice(0, count);
     selectedEntries.forEach((entry) => set.add(entry.full_name));
   }
