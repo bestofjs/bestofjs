@@ -46,6 +46,19 @@ The Backend Application includes several tasks that collect data from external s
 
 The `update-github-data` task fetches repository information from GitHub, including star counts, contributor counts, and other metadata. It also creates daily snapshots of star counts to track trends over time.
 
+### Backfilling missing snapshots
+
+The daily snapshots are the reference for star counts, but they only start when a repository is added to Best of JS. For a popular repository created earlier in the year, the `fetch-missing-snapshots` task fills the gap so Rising Stars can show its monthly progress. Run it manually, one project at a time, from the monorepo root. Add `--dryRun` to preview without writing:
+
+```bash
+bun run apps/backend/src/cli.ts fetch-missing-snapshots --slug <slug> --year 2026 --logLevel 4
+```
+
+- **Scope.** The task writes one snapshot for the 1st of each month in the given year, for dates after the repository was created and before the Tokyo day it was added to Best of JS, `repos.added_at`. The daily task owns that day and later dates, so this task never overwrites them. Snapshots belong to the repository, so `projects.createdAt` is not a safe cutoff. A project can be added later to a repository that is already tracked. Within that range, the task replaces existing values, so you can re-run it.
+- **Source.** GitHub's `/stargazers/history` endpoint returns stars per day, grouped by week, newest first. Days start at midnight UTC in the responses we checked, though GitHub does not guarantee UTC alignment. The task always reads the full history because it sums running totals from the first star.
+- **Dates.** The task stores each day's total under the next day. The daily task runs at 21:00 UTC, which is already the next day in Tokyo, the time zone of snapshot dates. Its "Dec 1" snapshot is taken on Nov 30 at 21:00 UTC, while the backfilled value is the count at the end of Nov 30, about 3 hours later if days align with UTC.
+- **Accuracy.** Backfilled values are estimates, suited to monthly comparisons rather than daily trends.
+
 ### NPM Package Data Collection
 
 The `update-package-data` task fetches information about NPM packages associated with projects, including:
@@ -334,7 +347,7 @@ After collection, data is stored in the PostgreSQL database using the schemas de
 | projects | Project metadata and relationships | Various tasks |
 | packages | NPM package information | updatePackageDataTask |
 | bundles | Bundle size information | updateBundleSizeTask |
-| snapshots | Historical star count records | updateGitHubDataTask |
+| snapshots | Historical star count records | updateGitHubDataTask, fetchMissingSnapshotsTask (manual backfill) |
 
 ## Tracking Project Trends
 

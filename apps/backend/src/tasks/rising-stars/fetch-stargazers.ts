@@ -4,6 +4,7 @@ import { Octokit } from "octokit";
 import {
   normalizeDate,
   type Snapshot,
+  toDate,
   type YearMonthDay,
 } from "@repo/core/services/snapshots";
 
@@ -22,53 +23,63 @@ const octokit = new Octokit({ auth: accessToken, request: { fetch } });
 
 type Event = YearMonthDay & { value: number };
 
+type StargazerHistoryWeek = {
+  week: number;
+  total: number;
+  days: number[];
+};
+
+const SECONDS_PER_DAY = 86400;
+
 export async function fetchAllStargazers(
   owner: string,
   repo: string,
-  endDate: Date,
 ): Promise<Event[]> {
-  console.log("> Fetch stargazers", owner, repo);
+  console.log("> Fetch star history", owner, repo);
   const counter = new EventCounter<YearMonthDay>();
 
-  const options = {
-    owner,
-    repo,
-    per_page: 100,
-    headers: {
-      Accept: "application/vnd.github.v3.star+json",
+  const iterator = octokit.paginate.iterator<StargazerHistoryWeek>(
+    "GET /repos/{owner}/{repo}/stargazers/history",
+    {
+      owner,
+      repo,
+      per_page: 30,
+      headers: {
+        Accept: "application/vnd.github+json",
+      },
     },
-  };
-  const iterator = octokit.paginate.iterator(
-    octokit.rest.activity.listStargazersForRepo,
-    options,
   );
 
   let page = 1;
   for await (const result of iterator) {
     console.log("Processing page", page);
-    const data = result.data;
+    const weeks = result.data;
     page++;
-    data.forEach((event) => {
-      if (event.starred_at) {
-        const date = normalizeDate(new Date(event.starred_at));
-        counter.add(date);
-      }
-    });
-    const lastEvent = data[data.length - 1];
-    if (lastEvent.starred_at && new Date(lastEvent.starred_at) > endDate) {
-      console.log("Stop fetching at", lastEvent.starred_at);
-      break;
+    for (const entry of weeks) {
+      entry.days.forEach((count, dayIndex) => {
+        if (count > 0) {
+          // Label each UTC day's total with the next day. The daily cron runs at
+          // 21:00 UTC, so its "Dec 1" snapshot is the count at the end of Nov 30 UTC.
+          const date = normalizeDate(
+            new Date((entry.week + (dayIndex + 1) * SECONDS_PER_DAY) * 1000),
+          );
+          counter.add(date, count);
+        }
+      });
     }
   }
-  const output = counter.toJSON();
-  return output;
+
+  return counter.toJSON().sort(compareDates);
 }
 
 export function getFirstSnapshotsOfTheMonth(events: Event[], year: number) {
   if (!events.length) throw new Error("No events found");
 
   const allSnapshots = eventsToSnapshots(events);
-  const months = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  const now = new Date();
+  const months = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter(
+    (month) => toDate({ year, month, day: 1 }) <= now, // no snapshots in the future
+  );
   const firstSnapshotsOfTheMonth = months.map((month) => {
     const snapshot = findClosestSnapshotBeforeDate(allSnapshots, {
       year,
@@ -86,24 +97,13 @@ function findClosestSnapshotBeforeDate(
   snapshots: Snapshot[],
   date: YearMonthDay,
 ): Snapshot | undefined {
-  const index = snapshots.findIndex(
-    (snapshot) => compareDates(snapshot, date) > -1,
-  );
-  if (index === -1) return undefined; // No snapshot before
-
-  let snapshot = snapshots[index];
-
-  if (compareDates(snapshot, date) === 0) return snapshot;
-
-  if (index === 1) return undefined;
-  snapshot = snapshots[index - 1];
-  return snapshot;
+  return snapshots.findLast((snapshot) => compareDates(snapshot, date) <= 0);
 }
 
 function eventsToSnapshots(events: Event[]): Snapshot[] {
   return events.reduce((acc, item) => {
     const { year, month, day, value } = item;
-    const previousTotal = acc[acc.length - 1]?.stars | 0;
+    const previousTotal = acc[acc.length - 1]?.stars || 0;
     const stars = previousTotal + value;
     // biome-ignore lint/performance/noAccumulatingSpread: TODO mutate the array instead?
     return [...acc, { year, month, day, stars }];
