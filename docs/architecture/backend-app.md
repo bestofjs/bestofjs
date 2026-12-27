@@ -48,15 +48,15 @@ The `update-github-data` task fetches repository information from GitHub, includ
 
 ### Backfilling Missing Snapshots
 
-The daily snapshots are the reference for star counts, but they only start when a project is added to Best of JS. For a popular repository created earlier in the year, the `fetch-missing-snapshots` task fills the gap so that Rising Stars can show its monthly progress. It is run manually, one project at a time, from the monorepo root (add `--dryRun` to preview without writing):
+The daily snapshots are the reference for star counts, but they only start when a repository is added to Best of JS. For a popular repository created earlier in the year, the `fetch-missing-snapshots` task fills the gap so that Rising Stars can show its monthly progress. It is run manually, one project at a time, from the monorepo root (add `--dryRun` to preview without writing):
 
 ```bash
 bun run apps/backend/src/cli.ts fetch-missing-snapshots --slug <slug> --year 2026 --logLevel 4
 ```
 
-- **Scope:** it writes one snapshot for the 1st of each month in the given year, only for dates after the repository was created and before the day the project was added (`projects.createdAt`, in Tokyo time). That day and later dates belong to the daily task and are never overwritten. Within the scope, existing values are replaced, so the task can be re-run.
-- **Source:** GitHub's `/stargazers/history` endpoint returns stars per UTC day, grouped by week, newest first. The task always reads the full history, because running totals have to be summed from the first star.
-- **Dates:** each UTC day's total is stored under the next day. The daily task runs at 21:00 UTC, which is already the next day in Tokyo (the time zone of snapshot dates), so its "Dec 1" snapshot is taken on Nov 30 at 21:00 UTC. The backfilled value is the count at the end of Nov 30 UTC, about 3 hours later.
+- **Scope:** it writes one snapshot for the 1st of each month in the given year, only for dates after the repository was created and before the day it was added to Best of JS (`repos.added_at`, in Tokyo time). That day and later dates belong to the daily task and are never overwritten. Snapshots belong to the repository, so `projects.createdAt` is not a safe cutoff: a project can be added later to a repository that is already tracked. Within the scope, existing values are replaced, so the task can be re-run.
+- **Source:** GitHub's `/stargazers/history` endpoint returns stars per day, grouped by week, newest first. Days start at midnight UTC in the responses we checked, but GitHub does not guarantee that they align with UTC. The task always reads the full history, because running totals have to be summed from the first star.
+- **Dates:** each day's total is stored under the next day. The daily task runs at 21:00 UTC, which is already the next day in Tokyo (the time zone of snapshot dates), so its "Dec 1" snapshot is taken on Nov 30 at 21:00 UTC. The backfilled value is the count at the end of Nov 30, about 3 hours later if days align with UTC.
 - **Accuracy:** backfilled values are estimates, suitable for monthly comparisons rather than daily trends.
 
 ### NPM Package Data Collection

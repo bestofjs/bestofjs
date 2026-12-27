@@ -41,8 +41,8 @@ export const fetchMissingSnapshotsTask = createTask({
     const snapshots = oneYearSnapshots.filter(
       (snapshot) =>
         toDate(snapshot) > project.repo.created_at &&
-        // The daily cron takes over from the (Tokyo) day the project was added
-        toDate(snapshot) < toDate(normalizeDate(project.createdAt)),
+        // The daily cron takes over from the (Tokyo) day the repo was added
+        toDate(snapshot) < toDate(normalizeDate(project.repo.added_at)),
     );
 
     logger.debug(`${year} snapshots`, snapshots);
