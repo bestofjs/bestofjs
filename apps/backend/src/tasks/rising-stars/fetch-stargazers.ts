@@ -58,7 +58,7 @@ export async function fetchAllStargazers(
     for (const entry of weeks) {
       entry.days.forEach((count, dayIndex) => {
         if (count > 0) {
-          // Label each UTC day's total with the next day: the daily cron runs at
+          // Label each UTC day's total with the next day. The daily cron runs at
           // 21:00 UTC, so its "Dec 1" snapshot is the count at the end of Nov 30 UTC.
           const date = normalizeDate(
             new Date((entry.week + (dayIndex + 1) * SECONDS_PER_DAY) * 1000),

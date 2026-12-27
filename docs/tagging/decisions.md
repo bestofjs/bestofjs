@@ -34,7 +34,7 @@ and every specialized AI tag has `ai` as its parent.
 even when users bring their own agent and the tool ships no model or LLM SDK.
 
 The previous entry covers projects that build, run, or extend AI systems, which
-left agent-driven tools ambiguous. The standalone test settles it: does the
+left agent-driven tools ambiguous. The standalone test settles it. Does the
 project still make sense as its primary product without an LLM or AI agent?
 Onlook does not, so it carries `ai`, and the `noai` deployment hides it.
 Remotion does, so it does not carry `ai`, even though agents often generate
@@ -45,7 +45,7 @@ Remotion code.
 **Accepted:** Add `skills` to `TAGS_EXCLUDED_FROM_RANKINGS`.
 
 Skill packs gain stars quickly enough to appear among the hottest projects every
-day, crowding out other projects. The exclusion covers the home page, trends,
+day and crowd out other projects. The exclusion covers the home page, trends,
 daily notifications, and Rising Stars. The projects remain in the catalog and
 on their tag pages.
 

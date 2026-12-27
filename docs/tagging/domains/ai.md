@@ -15,7 +15,7 @@ domain-specific rules.
 - Has native AI capabilities or built-in AI features
 - Provides AI-specific APIs, SDKs, or tools
 - Extends AI systems, even without calling a model itself: MCP servers and clients, agent skills
-- Agent-first tools whose primary workflow depends on an AI agent driving them, even when bring-your-own-agent (e.g., Claude Code, Codex) without shipping a model or LLM SDK
+- Agent-first tools whose primary workflow depends on an AI agent, even when users bring their own agent such as Claude Code or Codex and the tool ships no model or LLM SDK
 
 `ai` is the tag the `noai` deployment excludes. Specialized AI tags (`ai-agents`, `ai-builder`, `ai-coding-agent`, `ai-methodology`, `mcp`, `skills`) have `ai` as their parent, so their projects inherit `ai` without carrying it directly. A new specialized AI tag needs the same parent.
 
@@ -23,7 +23,7 @@ domain-specific rules.
 
 - Generic infrastructure that CAN be used for AI but has no AI features (e.g., workflow engines, databases, web frameworks)
 - Projects where AI is just a documented use case, not a built-in feature
-- Standalone libraries or dev tools that work fine for humans on their own, even if AI agents heavily use them, their README says "for agents", or they ship an optional companion skill
+- Standalone libraries or developer tools that work for humans on their own, even if AI agents use them, their README says "for agents", or they ship an optional companion skill
 
 **Examples:**
 
@@ -35,10 +35,10 @@ domain-specific rules.
 - ✅ **agent-browser**: Browser automation CLI built specifically for AI agents
 - ❌ **Workflow DevKit**: Generic workflow orchestration (AI is just a use case)
 - ❌ **Express.js**: Web framework (even though you can build AI apps with it)
-- ❌ **Remotion**: Standalone React video framework (works without AI, even though agents frequently generate Remotion code)
-- ❌ **Playwright** / **Turborepo**: Standalone dev tools that work on their own for humans, regardless of "for agents" positioning
+- ❌ **Remotion**: Standalone React video framework that works without AI, even though agents often generate Remotion code
+- ❌ **Playwright** / **Turborepo**: Standalone developer tools that work on their own for humans, regardless of "for agents" positioning
 
-**The Rule (Standalone Test):** Ask whether the project still makes sense as its primary product without an LLM or AI agent. If it ships AI integrations or features, extends AI systems, or its core workflow depends on an AI agent → `ai` tag. If it's a standalone library or generic infrastructure that works on its own for humans → no `ai` tag.
+**The Rule:** Use the standalone test. Ask whether the project still makes sense as its primary product without an LLM or AI agent. If it ships AI integrations or features, extends AI systems, or depends on an AI agent for its core workflow, add the `ai` tag. If it is a standalone library or generic infrastructure that works on its own for humans, leave out the `ai` tag.
 
 ---
 

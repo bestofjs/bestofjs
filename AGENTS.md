@@ -114,4 +114,5 @@ pnpm biome check --write .   # Auto-fix formatting/lint issues
 - `docs/architecture/web-app.md` — frontend architecture
 - `docs/architecture/scoring.md` — project scoring formulas, calibration decisions, and how to tune them
 - `docs/features/markdown-for-agents.md`: Markdown, `/llms.txt`, and `apps/web/src/proxy.ts` routing for agents
+- `docs/features/rising-stars.md`: the yearly Rising Stars site, a separate repository built from this repository's tags and snapshots. Read before renaming tags or changing ranking exclusions.
 - For tag schemas or assignments, taxonomy rules, or tag-aware agent tooling, read `docs/tagging/README.md`.
