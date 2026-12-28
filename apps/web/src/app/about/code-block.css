@@ -1,0 +1,15 @@
+/*
+ * Sugar High renders the JSON snippets in code-block.tsx as token spans
+ * that use --sh-* color variables. These palettes distinguish keys,
+ * punctuation, and strings in About's code blocks in light and dark mode.
+ */
+.about-code-tokens {
+  --sh-property: color-mix(in oklch, var(--orange-11), var(--orange-12) 15%);
+  --sh-sign: var(--sand-11);
+  --sh-string: oklch(0.45 0.08 185);
+}
+
+.dark .about-code-tokens {
+  --sh-property: var(--orange-11);
+  --sh-string: oklch(0.8 0.08 180);
+}

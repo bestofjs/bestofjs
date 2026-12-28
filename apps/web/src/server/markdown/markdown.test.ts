@@ -60,6 +60,8 @@ describe("public routing", () => {
     expect(markdown).toContain(
       `claude mcp add --transport http bestofjs ${MCP_URL}`,
     );
+    expect(markdown).toContain("### Codex\n");
+    expect(markdown).toContain(`codex mcp add bestofjs --url ${MCP_URL}`);
     expect(markdown).toContain("~/.cursor/mcp.json");
     expect(markdown).toContain(".vscode/mcp.json");
   });
