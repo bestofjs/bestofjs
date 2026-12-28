@@ -13,11 +13,11 @@ export function HeadingLink({ id, title }: { id: string; title: string }) {
   return (
     <a
       href={`#${id}`}
-      className="group -ms-4 relative inline-flex rounded-sm ps-4 focus-visible:outline-2 focus-visible:outline-ring"
+      className="group sm:-ms-4 relative inline-flex rounded-sm focus-visible:outline-2 focus-visible:outline-ring sm:ps-4"
     >
       <LinkIcon
         aria-hidden="true"
-        className="-translate-y-1/2 absolute start-0 top-1/2 size-3.5 text-muted-foreground pointer-fine:opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
+        className="-translate-y-1/2 absolute start-0 top-1/2 hidden size-3.5 text-muted-foreground pointer-fine:opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 sm:block"
       />
       {title}
     </a>

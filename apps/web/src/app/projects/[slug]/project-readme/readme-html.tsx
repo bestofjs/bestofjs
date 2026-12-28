@@ -23,7 +23,7 @@ export function ReadmeHtml({ html }: { html: string }) {
       wrapper.className = "readme-code-block";
       pre.before(wrapper);
       wrapper.append(pre);
-      return { code: pre.textContent ?? "", pre, wrapper };
+      return { code: getCodeText(pre), pre, wrapper };
     });
     setCodeBlocks(blocks);
 
@@ -50,4 +50,14 @@ export function ReadmeHtml({ html }: { html: string }) {
       )}
     </>
   );
+}
+
+function getCodeText(pre: HTMLPreElement) {
+  if (!pre.querySelector("br")) return pre.textContent ?? "";
+
+  const copy = pre.cloneNode(true) as HTMLPreElement;
+  for (const lineBreak of copy.querySelectorAll("br")) {
+    lineBreak.replaceWith("\n");
+  }
+  return copy.textContent ?? "";
 }

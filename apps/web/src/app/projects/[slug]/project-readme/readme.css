@@ -841,12 +841,17 @@
   overflow: auto;
   font-size: 85%;
   line-height: 1.45;
-  background-color: #f6f8fa;
-  border-radius: 3px;
 }
 
 .readme-code-block {
   position: relative;
+  padding-inline-end: 2.75rem;
+}
+
+.markdown-body pre,
+.markdown-body .readme-code-block {
+  background-color: #f6f8fa;
+  border-radius: 3px;
 }
 
 .readme-code-block > .readme-copy-button {
@@ -1179,8 +1184,8 @@
 .dark .markdown-body code {
   background-color: var(--card-element);
 }
-.dark .markdown-body .highlight pre,
-.dark .markdown-body pre {
+.dark .markdown-body pre,
+.dark .markdown-body .readme-code-block {
   background-color: var(--card-element);
 }
 .dark .markdown-body .commit-tease-sha {
