@@ -1,10 +1,23 @@
 import { isMainApp } from "@/config/apps";
 import { link, text } from "@/server/markdown/format";
 import { markdownResponse } from "@/server/markdown/response";
-import { publicContent } from "@/server/public-content";
+import {
+  type PublicSectionContent,
+  publicContent,
+} from "@/server/public-content";
+
+function renderSection({ title, paragraphs, links }: PublicSectionContent) {
+  const linkList = links?.map((item) => `- ${link(item.label, item.url)}`);
+  return [
+    `## ${title}`,
+    ...paragraphs.map(text),
+    ...(linkList?.length ? [linkList.join("\n")] : []),
+  ].join("\n\n");
+}
+
 export function GET() {
-  const content = publicContent.about;
-  const { mcp } = content;
+  const { title, sections, mcp, support, closing, signature } =
+    publicContent.about;
   const setup = isMainApp
     ? [
         `## ${mcp.title}`,
@@ -14,10 +27,17 @@ export function GET() {
           ({ title, instructions, snippet, language }) =>
             `### ${title}\n\n${text(instructions)}\n\n\`\`\`${language}\n${snippet}\n\`\`\``,
         ),
-      ].join("\n\n")
-    : "";
+      ]
+    : [];
   return markdownResponse(
-    `# ${content.title}\n\n${content.sections.map((section) => `## ${section.title}\n\n${section.paragraphs.map(text).join("\n\n")}\n\n${"links" in section ? section.links?.map((item) => `- ${link(item.label, item.url)}`).join("\n") : ""}`).join("\n\n")}\n\n${text(content.closing)}\n\n— ${text(content.signature)}\n\n${setup}`,
+    [
+      `# ${title}`,
+      ...sections.map(renderSection),
+      ...setup,
+      renderSection(support),
+      text(closing),
+      `— ${text(signature)}`,
+    ].join("\n\n"),
     "/about",
   );
 }

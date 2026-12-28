@@ -5,46 +5,59 @@ import {
   OPEN_COLLECTIVE_URL,
   SPONSOR_URL,
 } from "@/config/site";
+
+export type PublicSectionContent = {
+  id?: string;
+  title: string;
+  paragraphs: readonly string[];
+  links?: readonly { label: string; url: string }[];
+};
+
 export const publicContent = {
   about: {
     title: "About Best of JS",
     sections: [
       {
+        id: "why-best-of-js",
         title: "Why Best of JS?",
         paragraphs: [
           "I started Best of JS in 2015 because keeping up with JavaScript and the web was already a job in itself. I wanted a place where developers could find a library for the problem in front of them, see what else was out there, and come back later to see what had changed.",
         ],
       },
       {
+        id: "how-i-curate-the-catalog",
         title: "How I curate the catalog",
         paragraphs: [
           "I look for projects in newsletters, blog posts, and suggestions from readers. I decide what to add and how to tag it, and I revisit those tags as the ecosystem changes. Good tags make it easier to find alternatives, especially when you know what you want to build but don’t know the names of the tools yet.",
         ],
       },
       {
+        id: "what-the-stars-tell-you",
         title: "What the stars tell you",
         paragraphs: [
           "Best of JS takes a snapshot of GitHub stars every day. A star total tells you how much attention a project has received over its lifetime. The daily changes show what developers are paying attention to now. I use those trends as a starting point for exploring a project and deciding whether it’s worth a closer look.",
         ],
       },
       {
+        id: "help-improve-the-catalog",
         title: "Help improve the catalog",
         paragraphs: [
           "If you’ve found a project that belongs here, I’d love to hear about it. Tell me what it does and why you think other developers should know about it.",
         ],
         links: [{ label: "Suggest a project", url: ADD_PROJECT_REQUEST_URL }],
       },
-      {
-        title: "Support Best of JS",
-        paragraphs: [
-          "If Best of JS has helped you find a tool you now use, you can support my work through either of these platforms.",
-        ],
-        links: [
-          { label: "GitHub sponsors", url: SPONSOR_URL },
-          { label: "Open Collective", url: OPEN_COLLECTIVE_URL },
-        ],
-      },
     ],
+    support: {
+      id: "support-best-of-js",
+      title: "Support Best of JS",
+      paragraphs: [
+        "If Best of JS has helped you find a tool you now use, you can support my work through either of these platforms.",
+      ],
+      links: [
+        { label: "GitHub sponsors", url: SPONSOR_URL },
+        { label: "Open Collective", url: OPEN_COLLECTIVE_URL },
+      ],
+    },
     closing: "Thank you for your support. We are all made of stars!",
     signature: "Michael Rambeau",
     mcp: {
@@ -87,7 +100,7 @@ export const publicContent = {
             2,
           ),
         },
-      ],
+      ] as const,
     },
   },
   privacy: {
