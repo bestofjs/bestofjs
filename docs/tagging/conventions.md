@@ -4,7 +4,7 @@
 
 - **Ecosystem** identifies the technology community or platform a project is
   built for, such as React or Vue.
-- **Category** identifies a coherent project landscape or recognizable project
+- **Category** identifies a coherent project area or recognizable project
   family, such as Testing, a testing framework, or a charting library. A
   project may have multiple categories when it has multiple meaningful
   identities.
@@ -16,25 +16,25 @@ A broad range of projects that merits comparison or a yearly ranking is a
 strong signal for a top-level category, not a requirement for every category.
 A niche may remain a narrower category rather than becoming a capability.
 
-Leave a tag unfaceted when its role is unresolved. Do not choose a facet merely
+Leave a tag unfaceted when its role is unresolved. Do not choose a facet just
 to make it eligible for a parent relationship.
 
 ## Inheritance and composition
 
 Use a parent relationship only when every project carrying the child must also
 belong to the parent. For example, `nextjs -> react` is inheritance because a
-Next.js project necessarily belongs to the React ecosystem.
+Next.js project belongs to the React ecosystem.
 
 Categories may form broad-to-narrow hierarchies. For example,
 `test-framework -> test` is valid because every testing framework belongs to
-the broader Testing landscape.
+the broader Testing area.
 
 A technical dependency ("built on top of") is not enough on its own. Decide
 those pairs case by case, based on how the community and the catalog treat the
 two tags; see [decisions.md](./decisions.md).
 
 Use direct tags in composition when the concepts are independent. A project may
-carry both `automation` and `test`, but neither concept necessarily implies the
+carry both `automation` and `test`, but neither concept implies the
 other.
 
 A tag has at most one parent. When a compound concept appears to require two

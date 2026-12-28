@@ -1,0 +1,255 @@
+{
+  "ops": [
+    {
+      "op": "update-tag",
+      "code": "ai-agent-framework",
+      "set": {
+        "name": "AI Agent Frameworks",
+        "description": "Libraries, SDKs, and low-code builders to create your own AI agents: tool use, multi-step reasoning, memory, workflows, and multi-agent orchestration in your code."
+      }
+    },
+    {
+      "op": "update-tag",
+      "code": "ai-coding-agent",
+      "set": {
+        "name": "AI Coding Agents",
+        "description": "End-user AI agent products that operate inside an existing codebase or developer environment to perform multi-step coding work: editing files, running shell/build/test commands, fixing bugs, and refactoring. Delivered as CLI, TUI, IDE extension, or SDK."
+      }
+    },
+    {
+      "op": "update-tag",
+      "code": "ai-assistant",
+      "set": {
+        "name": "Personal AI Agents",
+        "description": "Ready-to-run AI agents that handle general tasks for their user, often always-on, self-hosted, and reachable from chat apps. They run their own agent loop and are not limited to coding.",
+        "facet": "category",
+        "parentCode": "ai"
+      }
+    },
+    {
+      "op": "update-tag",
+      "code": "ai-orchestrator",
+      "set": {
+        "name": "Agent Orchestrators",
+        "description": "Apps and control planes that run, coordinate, or review existing agents such as Claude Code, Codex, or OpenCode, rather than being an agent themselves.",
+        "facet": "category",
+        "parentCode": "ai"
+      }
+    },
+    {
+      "op": "update-tag",
+      "code": "ai-context",
+      "set": {
+        "name": "AI Context & Memory",
+        "description": "Tools that supply AI agents with knowledge: persistent memory, up-to-date documentation, or codebase context.",
+        "facet": "category",
+        "parentCode": "ai"
+      }
+    },
+    {
+      "op": "add-project-tags",
+      "project": "openclaw",
+      "tags": ["ai-assistant"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "openclaw",
+      "tags": ["ai-agent-framework"]
+    },
+    {
+      "op": "add-project-tags",
+      "project": "deepseek-harness",
+      "tags": ["ai-assistant"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "deepseek-harness",
+      "tags": ["ai-agent-framework"]
+    },
+    {
+      "op": "add-project-tags",
+      "project": "nanoclaw",
+      "tags": ["ai-assistant"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "nanoclaw",
+      "tags": ["ai-agent-framework"]
+    },
+    {
+      "op": "add-project-tags",
+      "project": "openmausbot",
+      "tags": ["ai-assistant"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "openmausbot",
+      "tags": ["ai-agent-framework"]
+    },
+    {
+      "op": "add-project-tags",
+      "project": "openwork",
+      "tags": ["ai-assistant"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "openwork",
+      "tags": ["ai-agent-framework"]
+    },
+    {
+      "op": "add-project-tags",
+      "project": "pots",
+      "tags": ["ai-assistant"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "pots",
+      "tags": ["ai-agent-framework"]
+    },
+    {
+      "op": "add-project-tags",
+      "project": "rakazo",
+      "tags": ["ai-assistant"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "rakazo",
+      "tags": ["ai-agent-framework"]
+    },
+    {
+      "op": "add-project-tags",
+      "project": "t3code",
+      "tags": ["ai-orchestrator"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "t3code",
+      "tags": ["ai-agent-framework"]
+    },
+    {
+      "op": "add-project-tags",
+      "project": "paperclip",
+      "tags": ["ai-orchestrator"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "paperclip",
+      "tags": ["ai-agent-framework"]
+    },
+    {
+      "op": "add-project-tags",
+      "project": "aionui",
+      "tags": ["ai-orchestrator"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "aionui",
+      "tags": ["ai-agent-framework"]
+    },
+    {
+      "op": "add-project-tags",
+      "project": "claudexor",
+      "tags": ["ai-orchestrator"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "claudexor",
+      "tags": ["ai-agent-framework"]
+    },
+    {
+      "op": "add-project-tags",
+      "project": "looptroop",
+      "tags": ["ai-orchestrator"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "looptroop",
+      "tags": ["ai-agent-framework"]
+    },
+    {
+      "op": "add-project-tags",
+      "project": "ordewell",
+      "tags": ["ai-orchestrator"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "ordewell",
+      "tags": ["ai-agent-framework"]
+    },
+    {
+      "op": "add-project-tags",
+      "project": "orkas",
+      "tags": ["ai-orchestrator"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "orkas",
+      "tags": ["ai-agent-framework"]
+    },
+    {
+      "op": "add-project-tags",
+      "project": "claude-mem",
+      "tags": ["ai-context"]
+    },
+    {
+      "op": "add-project-tags",
+      "project": "understand-anything",
+      "tags": ["ai-context"]
+    },
+    {
+      "op": "add-project-tags",
+      "project": "codegraph",
+      "tags": ["ai-context"]
+    },
+    {
+      "op": "add-project-tags",
+      "project": "context7",
+      "tags": ["ai-context"]
+    },
+    {
+      "op": "add-project-tags",
+      "project": "repomix",
+      "tags": ["ai-context"]
+    },
+    {
+      "op": "add-project-tags",
+      "project": "firecrawl",
+      "tags": ["ai", "scraping"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "firecrawl",
+      "tags": ["ai-agent-framework"]
+    },
+    {
+      "op": "add-project-tags",
+      "project": "page-agent",
+      "tags": ["ai", "automation"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "page-agent",
+      "tags": ["ai-agent-framework"]
+    },
+    {
+      "op": "add-project-tags",
+      "project": "n8n",
+      "tags": ["ai", "workflow"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "n8n",
+      "tags": ["ai-agent-framework"]
+    },
+    {
+      "op": "add-project-tags",
+      "project": "tambo",
+      "tags": ["ai", "react", "component"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "tambo",
+      "tags": ["ai-agent-framework"]
+    }
+  ]
+}

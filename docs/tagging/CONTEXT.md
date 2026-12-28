@@ -18,7 +18,7 @@ intentionally or temporarily unfaceted.
 
 ## Category
 
-A tag for a coherent project landscape or recognizable project family. A
+A tag for a coherent project area or recognizable project family. A
 project may have multiple category identities, and a narrower category may be
 a strict subset of a broader category.
 
@@ -26,7 +26,7 @@ a strict subset of a broader category.
 
 A tag for functionality that cuts across otherwise different project
 categories. A capability describes what a project supports or enables rather
-than the project landscape it belongs to.
+than the project area it belongs to.
 
 ## Parent relationship
 
