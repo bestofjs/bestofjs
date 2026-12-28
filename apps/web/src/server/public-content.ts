@@ -62,6 +62,12 @@ export const publicContent = {
           snippet: `claude mcp add --transport http bestofjs ${MCP_URL}`,
         },
         {
+          title: "Codex",
+          instructions: "In your terminal, run the command below.",
+          language: "sh",
+          snippet: `codex mcp add bestofjs --url ${MCP_URL}`,
+        },
+        {
           title: "Cursor",
           instructions: "Add the server to ~/.cursor/mcp.json.",
           language: "json",
