@@ -845,6 +845,16 @@
   border-radius: 3px;
 }
 
+.readme-code-block {
+  position: relative;
+}
+
+.readme-code-block > .readme-copy-button {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: 6px;
+}
+
 .markdown-body pre code {
   display: inline;
   max-width: auto;
