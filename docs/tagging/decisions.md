@@ -49,6 +49,23 @@ day and crowd out other projects. The exclusion covers the home page, trends,
 daily notifications, and Rising Stars. The projects remain in the catalog and
 on their tag pages.
 
+## Agent tags separate building from running
+
+**Accepted:** Rename `ai-agents` to `ai-agent-framework` and add
+`ai-assistant`, `ai-orchestrator`, and `ai-context`.
+
+`ai-agents` mixed libraries developers import to build agents with standalone
+products people run, which are not comparable in a ranking. The first cut is now
+build or run; the product tags then follow what the product does. The selection
+steps and examples are in [the AI domain guide](./domains/ai.md#choosing-an-agent-tag).
+
+Rejected names:
+
+- **`ai-harness`:** "harness" also describes coding agents such as Pi, and the
+  candidate projects split into two groups, assistants and orchestrators.
+- **`ai-framework`:** too broad, and overlaps with `ml`.
+- **`ai-sdk`:** collides with `ai` + `sdk`, used for API clients.
+
 ## `mcp` is a category
 
 **Accepted:** Move `mcp` from `ecosystem` to `category`, with `ai` as its
