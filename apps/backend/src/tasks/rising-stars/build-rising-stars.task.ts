@@ -5,7 +5,14 @@ import { schema } from "@repo/core";
 import { TAGS_EXCLUDED_FROM_RANKINGS } from "@repo/core/constants";
 import { eq, inArray } from "@repo/core/drizzle";
 import { flattenSnapshots } from "@repo/core/services/projects";
-import { getMonthlyDelta, type Snapshot } from "@repo/core/services/snapshots";
+import {
+  getFirstSnapshotOfTheMonth,
+  getLastSnapshotOfTheMonth,
+  getMonthlyDelta,
+  getNextMonth,
+  normalizeDate,
+  type Snapshot,
+} from "@repo/core/services/snapshots";
 
 import type { Repo } from "@/iteration-helpers/repo-processor";
 import { createTask } from "@/task-runner";
@@ -20,25 +27,42 @@ export const buildRisingStarsTask = createTask({
   schema: z.object({ year: z.number() }),
   run: async (context, flags) => {
     const { year } = flags;
+    const today = normalizeDate(new Date());
 
     const { data: allProjects, meta } = await context.processRepos(
       async (repo) => {
-        const currentYear = new Date().getFullYear();
         const flattenedSnapshots = flattenSnapshots(repo.snapshots);
         const stars =
-          currentYear === year
+          today.year === year
             ? repo.stars
             : getNumberOfStarsAt(year, flattenedSnapshots);
 
-        const delta = getYearlyDelta(repo, flattenedSnapshots, year);
+        const creationDate = normalizeDate(repo.created_at);
+        const createdThisYear = creationDate.year === year;
+        const delta = getYearlyDelta(flattenedSnapshots, year, createdThisYear);
 
         const months = [12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1];
-        const monthly = months.map(
-          (month) => getMonthlyDelta(flattenedSnapshots, { year, month }).delta,
-        );
+        const monthly = months.map((month) => {
+          const date = { year, month };
+          if (!createdThisYear || month !== creationDate.month) {
+            return getMonthlyDelta(flattenedSnapshots, date).delta;
+          }
 
-        // Create a Rising Stars entry from the repo
-        // Most of the time it maps to a single project, but sometimes multiple projects
+          // A repo created this month started at 0 stars and has no day-1
+          // snapshot. Use the star count on day 1 of next month, or the latest
+          // snapshot while the launch month is still in progress.
+          const nextMonthStart = getFirstSnapshotOfTheMonth(
+            flattenedSnapshots,
+            getNextMonth(date),
+          );
+          if (nextMonthStart?.day === 1) return nextMonthStart.stars;
+
+          if (year === today.year && month === today.month) {
+            return getLastSnapshotOfTheMonth(flattenedSnapshots, date)?.stars;
+          }
+          return undefined;
+        });
+
         const entry = createRisingStarsEntry(repo);
 
         const data: RisingStarsEntry = {
@@ -124,12 +148,9 @@ function getNumberOfStarsAt(year: number, snapshots: Snapshot[]) {
 }
 
 /**
- * Create a Rising Stars entry from a repo.
- * Maps a repo to an entry, handling cases where multiple projects share the same repo.
- * When multiple projects exist:
- * - Merges project names (e.g., "Project A + Project B")
- * - Aggregates tags from all projects
- * - Uses the primary project's (first by priority) slug, logo, and URL
+ * Build a Rising Stars entry from a repo. When multiple projects share a repo,
+ * join their names with "/", merge their tags, and take slug, logo, and URL
+ * from the first project.
  */
 function createRisingStarsEntry(repo: Repo) {
   const { projects } = repo;
@@ -177,11 +198,17 @@ function createRisingStarsEntry(repo: Repo) {
   };
 }
 
-function getYearlyDelta(repo: Repo, snapshots: Snapshot[], year: number) {
+function getYearlyDelta(
+  snapshots: Snapshot[],
+  year: number,
+  createdThisYear: boolean,
+) {
   const finalSnapshot = getFinalSnapshot(snapshots, year);
   if (!finalSnapshot) return 0;
   const finalValue = finalSnapshot.stars;
-  const initialValue = wasCreatedThisYear(repo, year)
+  // Repos created during the target year started at 0 stars, even if their
+  // first snapshot was recorded later in the year.
+  const initialValue = createdThisYear
     ? 0
     : getInitialSnapshot(snapshots, year)?.stars || 0;
 
@@ -189,16 +216,12 @@ function getYearlyDelta(repo: Repo, snapshots: Snapshot[], year: number) {
   return delta;
 }
 
-function wasCreatedThisYear(repo: Repo, year: number) {
-  const { created_at } = repo;
-  const createdYear = created_at.getFullYear();
-  return createdYear === year;
-}
-
 function getInitialSnapshot(snapshots: Snapshot[], year: number) {
   return snapshots.find((snapshot) => snapshot.year === year);
 }
 
+// Prefer the Jan 1 snapshot of the next year. Fall back to the last snapshot
+// of the target year when building mid-year.
 function getFinalSnapshot(snapshots: Snapshot[], year: number) {
   const firstSnapshotNextYear = getInitialSnapshot(snapshots, year + 1);
   if (firstSnapshotNextYear) {
@@ -213,9 +236,8 @@ function isTagIncluded(tagCode: string, entries: RisingStarsEntry[]) {
   return !!entries.find((entry) => entry.tags.includes(tagCode));
 }
 
-// Given an array of Rising Stars entries sorted by the stars added over one year,
-// and an array of categories defined in Rising Stars
-// Return the entries to be loaded by Rising Stars app
+// Keep entries that qualify for "all" or any enabled category, preserving
+// the input sort order.
 function filterProjects(entries: RisingStarsEntry[], categories: Category[]) {
   const set = new Set();
   addEntriesFromOverallCategory();
