@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { TrendsSortKey } from "@repo/core/shared-schemas";
 
 import type { TrendsProjectSearchUrlBuilder } from "@/app/projects/trends-project-search-state";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -34,11 +34,9 @@ export function TrendsProjectSortOrderPicker({ value, buildPageURL }: Props) {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="outline">
-          Sort: {currentOption?.label || ""}
-          <ChevronDownIcon className="size-6" aria-hidden="true" />
-        </Button>
+      <DropdownMenuTrigger className={buttonVariants({ variant: "outline" })}>
+        Sort: {currentOption?.label || ""}
+        <ChevronDownIcon className="size-6" aria-hidden="true" />
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-[300px] divide-y">
         {sortOptionGroups.map((group, index) => {

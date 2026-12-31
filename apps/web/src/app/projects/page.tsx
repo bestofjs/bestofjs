@@ -15,7 +15,6 @@ import { TrendsProjectPaginatedList } from "@/components/project-list/trends-pro
 import { TrendsProjectScopePicker } from "@/components/project-list/trends-scope-picker";
 import { getTrendsSortOptionByKey } from "@/components/project-list/trends-sort-order-options";
 import { badgeVariants } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
 import { currentApp } from "@/config/apps";
 import { APP_CANONICAL_URL, APP_DISPLAY_NAME } from "@/config/site";
 import { formatNumber } from "@/helpers/numbers";
@@ -24,6 +23,7 @@ import { cn } from "@/lib/utils";
 import { markdownMetadata } from "@/server/markdown/metadata";
 
 import { ProjectListLoading } from "./loading-state";
+import { MoreTagsPopover, type TagOption } from "./more-tags-popover";
 import {
   fetchPageData,
   type ProjectsPageData,
@@ -38,6 +38,8 @@ import {
 type PageProps = {
   searchParams: Promise<Record<string, string | string[]>>;
 };
+
+const VISIBLE_TAG_LIMIT = 5;
 
 const searchStateParser = new TrendsProjectSearchStateParser();
 
@@ -147,6 +149,8 @@ async function ProjectsPageContent(props: PageProps) {
   );
 
   const { query } = searchState;
+  const singleSelectedTag =
+    !query && selectedTags.length === 1 ? selectedTags[0] : null;
 
   return (
     <>
@@ -156,7 +160,12 @@ async function ProjectsPageContent(props: PageProps) {
         total={total}
         buildPageURL={buildPageURL}
       />
-      {(selectedTags.length > 0 || query) && (
+      {singleSelectedTag?.description?.trim() && (
+        <p className="mb-5 max-w-2xl border-border border-l-2 pl-3 text-muted-foreground">
+          {singleSelectedTag.description}
+        </p>
+      )}
+      {!singleSelectedTag && (selectedTags.length > 0 || query) && (
         <CurrentTags
           tags={selectedTags}
           buildPageURL={buildPageURL}
@@ -287,41 +296,51 @@ function RelevantTags({
   tags,
   buildPageURL,
   showIcon,
-  limit = 16,
 }: {
   tags: TagSummary[];
   buildPageURL: TrendsProjectSearchUrlBuilder;
   showIcon?: boolean;
-  limit?: number;
 }) {
+  // `buildPageURL` can't cross into the client popover, so resolve URLs here.
+  const options: TagOption[] = tags.map(({ code, name }) => ({
+    code,
+    name,
+    href: buildPageURL((state) => ({
+      ...state,
+      page: 1,
+      tags: [...state.tags, code],
+    })),
+  }));
+  const visibleTags = options.slice(0, VISIBLE_TAG_LIMIT);
+  const overflowTags = options.slice(VISIBLE_TAG_LIMIT);
+
   return (
-    <div className="mb-4 flex flex-wrap gap-2">
-      {tags.slice(0, limit).map((tag) => {
-        const url = buildPageURL((state) => ({
-          ...state,
-          page: 1,
-          tags: [...state.tags, tag.code],
-        }));
-        return (
-          <NextLink
-            key={tag.code}
-            href={url}
-            className={cn(
-              buttonVariants({ variant: "outline", size: "sm" }),
-              "relative px-2.5",
-            )}
-          >
-            {tag.name}
-            {showIcon ? (
-              <LinkPendingIcon>
-                <PlusIcon className="size-5" />
-              </LinkPendingIcon>
-            ) : (
-              <LinkPendingOverlay />
-            )}
-          </NextLink>
-        );
-      })}
+    <div className="mb-4 flex flex-wrap items-center gap-2">
+      <span className="font-medium text-muted-foreground text-xs">Refine</span>
+      {visibleTags.map((tag) => (
+        <NextLink
+          key={tag.code}
+          href={tag.href}
+          className={cn(
+            badgeVariants({ variant: "secondary" }),
+            // The hover color must be opaque: `LinkPendingOverlay` inherits it
+            // to cover the label.
+            "relative h-7 gap-1 font-medium hover:bg-border",
+          )}
+        >
+          {tag.name}
+          {showIcon ? (
+            <LinkPendingIcon className="size-4">
+              <PlusIcon className="size-4" />
+            </LinkPendingIcon>
+          ) : (
+            <LinkPendingOverlay />
+          )}
+        </NextLink>
+      ))}
+      {overflowTags.length > 0 && (
+        <MoreTagsPopover tags={overflowTags} showIcon={showIcon} />
+      )}
     </div>
   );
 }
