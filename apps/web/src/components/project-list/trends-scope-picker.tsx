@@ -4,7 +4,7 @@ import NextLink from "next/link";
 import type { ProjectScope } from "@repo/core/services/projects";
 
 import type { TrendsProjectSearchUrlBuilder } from "@/app/projects/trends-project-search-state";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -61,16 +61,13 @@ type Props = {
 export function TrendsProjectScopePicker({ value, buildPageURL }: Props) {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          size="sm"
-          // Icon-only: the trigger has no accessible name of its own.
-          aria-label="Change which projects are shown"
-        >
-          <ListFilterIcon aria-hidden="true" />
-          <ChevronDownIcon className="size-4" aria-hidden="true" />
-        </Button>
+      <DropdownMenuTrigger
+        className={buttonVariants({ variant: "ghost", size: "sm" })}
+        // Icon-only: the trigger has no accessible name of its own.
+        aria-label="Change which projects are shown"
+      >
+        <ListFilterIcon aria-hidden="true" />
+        <ChevronDownIcon className="size-4" aria-hidden="true" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-[280px]">
         <DropdownMenuLabel>Which projects to show</DropdownMenuLabel>

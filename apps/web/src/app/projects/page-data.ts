@@ -11,11 +11,12 @@ import {
 } from "./project-adapter";
 import type { TrendsProjectSearchState } from "./trends-project-search-state";
 export type TagSummary = { code: string; name: string };
+export type SelectedTag = TagSummary & { description: string | null };
 
 export type ProjectsPageData = {
   projects: TrendsProject[];
   total: number;
-  selectedTags: TagSummary[];
+  selectedTags: SelectedTag[];
   relevantTags: TagSummary[];
 };
 
