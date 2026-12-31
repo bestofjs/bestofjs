@@ -8,6 +8,9 @@ import {
 import { markdownNotFound } from "@/server/markdown/response";
 import { markdownURL } from "@/server/markdown/urls";
 
+const legacyBackendTag = "nodejs-framework";
+const backendTag = "backend-framework";
+
 // The only supported-route table. Next.js resolves typed route parameters.
 const markdownPages = [
   /^\/$/,
@@ -22,7 +25,7 @@ const markdownPages = [
   /^\/(?:about|privacy)$/,
   /^\/trends\/(?:weekly|monthly|yearly)$/,
 ];
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname.replace(/\/$/, "") || "/";
   const decodedPath = decodePathname(path).replace(/\/$/, "") || "/";
   if (decodedPath === "/mcp") {
@@ -36,13 +39,29 @@ export function proxy(request: NextRequest) {
       : new NextResponse(null, { status: 404 });
   }
   const explicit = path.endsWith(".md");
-  if (!isMainApp) {
-    if (explicit || decodedPath === "/llms.txt")
-      return new NextResponse(null, { status: 404 });
-    return continueRouting(request);
+  if (!isMainApp && (explicit || decodedPath === "/llms.txt")) {
+    return new NextResponse(null, { status: 404 });
   }
   if (!["GET", "HEAD"].includes(request.method))
     return continueRouting(request);
+  if (
+    (path === "/projects" || path === "/projects.md") &&
+    request.nextUrl.searchParams.has("tags", legacyBackendTag)
+  ) {
+    // Check only legacy links so this can ship while the old tag is live.
+    const { getTagBySlug } = await import("@repo/core/services/tags");
+    if (await getTagBySlug(backendTag)) {
+      const url = request.nextUrl.clone();
+      url.searchParams.delete("tags", legacyBackendTag);
+      if (!url.searchParams.has("tags", backendTag)) {
+        url.searchParams.append("tags", backendTag);
+      }
+      const response = NextResponse.redirect(url, 307);
+      response.headers.set("Cache-Control", "private, no-store");
+      return response;
+    }
+  }
+  if (!isMainApp) return continueRouting(request);
   const publicPath =
     path === "/index.md" ? "/" : explicit ? path.slice(0, -3) : path;
   const internal =

@@ -99,6 +99,7 @@ const backendTags = [
   "archive",
   "astro",
   "auto",
+  "backend-framework",
   "boilerplate",
   "build",
   "bun",
@@ -120,7 +121,7 @@ const backendTags = [
   "mongodb",
   "monorepo",
   "nextjs",
-  "nodejs-framework",
+  "nodejs-framework", // Legacy code during the tag rename.
   "npm-scripts",
   "nvm",
   "orm",

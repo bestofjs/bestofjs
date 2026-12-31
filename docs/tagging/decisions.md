@@ -91,6 +91,42 @@ narrower category beneath a broader one.
 definition. `test` represents the broad Testing area, while
 `test-framework` represents a narrower project family.
 
+## Backend and full-stack frameworks are peer categories
+
+**Accepted:** Rename `nodejs-framework` to `backend-framework` and keep it and
+`fullstack` as peer categories. Runtime ecosystems such as `bun` and `deno`
+compose with either category. [Issue #605](https://github.com/bestofjs/bestofjs/issues/605)
+
+Backend frameworks structure server-side application logic, including HTTP
+routes, RPC procedures, realtime messages, and background jobs. SocketCluster
+belongs here under the broader scope established in
+[#58](https://github.com/bestofjs/bestofjs/issues/58). Gun belongs with databases,
+sync engines, and decentralized projects. srvx hosts standard Fetch handlers
+and leaves application structure to the framework or the developer.
+[srvx guide](https://srvx.h3.dev/guide)
+
+Full-stack frameworks and starters cover the user-facing application and its
+server-side logic. Meteor, Nuxt, and Vulcan fit `fullstack`. A client SDK or
+generated admin UI alone is not enough for this category. tRPC and Remult
+define server-side procedures or data rules. Wolkenkit structures server-side
+logic around events. Amplication generates services and belongs outside both
+framework categories. CMS membership, including Factor, is deferred.
+[tRPC docs](https://trpc.io/docs) · [Remult docs](https://remult.dev/docs) ·
+[Wolkenkit](https://github.com/thenativeweb/wolkenkit) ·
+[Amplication](https://github.com/amplication/amplication)
+
+Ship the public legacy link redirect and the bundle-size exclusion for both
+tag codes before renaming the tag. The redirect starts when `backend-framework`
+exists and preserves the other query parameters. Then rename the existing tag
+in the admin app, apply the
+[backend frameworks plan](./plans/0005-backend-frameworks.json), and regenerate
+the catalog. Tagging plans look up tags by code and cannot rename them.
+
+For Rising Stars 2026, match either `backend-framework` or `fullstack` and
+keep `nodejs-framework` as the category key. Regenerate the 2026 data as part
+of the rollout.
+[Rising Stars build guide](../features/rising-stars.md)
+
 ## Categories may inherit from categories
 
 **Accepted:** Allow `category -> category` parent relationships when the child

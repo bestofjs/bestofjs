@@ -1,0 +1,144 @@
+{
+  "ops": [
+    {
+      "op": "update-tag",
+      "code": "backend-framework",
+      "set": {
+        "name": "Backend framework",
+        "description": "Frameworks that structure server-side application logic, including HTTP APIs, realtime services, and background jobs, across Node.js, Bun, Deno, and edge runtimes."
+      }
+    },
+    {
+      "op": "update-tag",
+      "code": "fullstack",
+      "set": {
+        "description": "Frameworks and starters for building both a user-facing application and its server-side logic. See Backend framework for server-focused frameworks."
+      }
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "amplication",
+      "tags": ["backend-framework", "fullstack"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "blitz",
+      "tags": ["backend-framework"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "cedar",
+      "tags": ["backend-framework"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "derby",
+      "tags": ["backend-framework"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "donejs",
+      "tags": ["backend-framework"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "frourio",
+      "tags": ["backend-framework"]
+    },
+    {
+      "op": "add-project-tags",
+      "project": "fusionjs",
+      "tags": ["fullstack"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "fusionjs",
+      "tags": ["backend-framework"]
+    },
+    {
+      "op": "add-project-tags",
+      "project": "gun",
+      "tags": ["decentralized"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "gun",
+      "tags": ["backend-framework"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "mean",
+      "tags": ["backend-framework"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "mern-starter",
+      "tags": ["backend-framework"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "meteor",
+      "tags": ["backend-framework"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "nuxt",
+      "tags": ["backend-framework"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "nuxt-3",
+      "tags": ["backend-framework"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "redwood",
+      "tags": ["backend-framework"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "remix",
+      "tags": ["backend-framework"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "remult",
+      "tags": ["fullstack"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "resolve",
+      "tags": ["backend-framework"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "srvx",
+      "tags": ["backend-framework"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "sveltekit",
+      "tags": ["backend-framework"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "trpc",
+      "tags": ["fullstack"]
+    },
+    {
+      "op": "add-project-tags",
+      "project": "vulcan",
+      "tags": ["fullstack"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "vulcan",
+      "tags": ["backend-framework"]
+    },
+    {
+      "op": "remove-project-tags",
+      "project": "wolkenkit",
+      "tags": ["fullstack"]
+    }
+  ]
+}

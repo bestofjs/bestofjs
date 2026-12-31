@@ -156,6 +156,13 @@
       "parentCode": null
     },
     {
+      "code": "backend-framework",
+      "name": "Backend framework",
+      "description": "Frameworks that structure server-side application logic, including HTTP APIs, realtime services, and background jobs, across Node.js, Bun, Deno, and edge runtimes.",
+      "facet": "category",
+      "parentCode": null
+    },
+    {
       "code": "blockchain",
       "name": "Blockchain",
       "description": null,
@@ -662,7 +669,7 @@
     {
       "code": "fullstack",
       "name": "Full-stack framework",
-      "description": null,
+      "description": "Frameworks and starters for building both a user-facing application and its server-side logic. See Backend framework for server-focused frameworks.",
       "facet": "category",
       "parentCode": null
     },
@@ -1042,13 +1049,6 @@
       "name": "NLP",
       "description": "Natural Language Processing",
       "facet": "capability",
-      "parentCode": null
-    },
-    {
-      "code": "nodejs-framework",
-      "name": "Node.js framework",
-      "description": "Tools that abstract client-server interactions for the developer, so they can focus on their own API and routes rather than handling the network layer itself",
-      "facet": "category",
       "parentCode": null
     },
     {
@@ -2035,8 +2035,8 @@
       "status": "active",
       "directTags": [
         "auth",
-        "microservice",
-        "nodejs-framework"
+        "backend-framework",
+        "microservice"
       ]
     },
     {
@@ -2046,7 +2046,7 @@
       "repository": "actionhero/actionhero",
       "status": "active",
       "directTags": [
-        "nodejs-framework",
+        "backend-framework",
         "realtime",
         "websocket"
       ]
@@ -2092,7 +2092,7 @@
       "repository": "adonisjs/core",
       "status": "active",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -2113,7 +2113,7 @@
       "repository": "aerojs/aero",
       "status": "deprecated",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -2136,7 +2136,7 @@
       "repository": "jaredpalmer/after.js",
       "status": "active",
       "directTags": [
-        "nodejs-framework",
+        "backend-framework",
         "react",
         "universal"
       ]
@@ -2683,9 +2683,7 @@
       "repository": "amplication/amplication",
       "status": "active",
       "directTags": [
-        "fullstack",
         "graphql",
-        "nodejs-framework",
         "react"
       ]
     },
@@ -4406,7 +4404,7 @@
       "repository": "better-auth/better-call",
       "status": "active",
       "directTags": [
-        "nodejs-framework",
+        "backend-framework",
         "rpc"
       ]
     },
@@ -4770,7 +4768,6 @@
       "directTags": [
         "fullstack",
         "nextjs",
-        "nodejs-framework",
         "react"
       ]
     },
@@ -4848,7 +4845,7 @@
       "repository": "BlueOakJS/blueoak-server",
       "status": "active",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -4989,9 +4986,9 @@
       "repository": "boostercloud/booster",
       "status": "active",
       "directTags": [
+        "backend-framework",
         "event-sourcing",
         "graphql",
-        "nodejs-framework",
         "serverless"
       ]
     },
@@ -5536,8 +5533,8 @@
       "repository": "burdy-io/burdy",
       "status": "active",
       "directTags": [
-        "cms",
-        "nodejs-framework"
+        "backend-framework",
+        "cms"
       ]
     },
     {
@@ -5946,7 +5943,7 @@
       "slug": "case",
       "name": "CASE",
       "description": "Typescript lightweight Backend-as-a-Service",
-      "repository": "mnfst/llm-gateway",
+      "repository": "mnfst/manifest",
       "status": "active",
       "directTags": [
         "baas",
@@ -5993,7 +5990,7 @@
       "repository": "catberry/catberry",
       "status": "active",
       "directTags": [
-        "nodejs-framework",
+        "backend-framework",
         "universal"
       ]
     },
@@ -6062,7 +6059,6 @@
       "directTags": [
         "fullstack",
         "graphql",
-        "nodejs-framework",
         "react"
       ]
     },
@@ -6500,7 +6496,7 @@
       "repository": "jaysylvester/citizen",
       "status": "active",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -8431,7 +8427,7 @@
       "repository": "marcj/deepkit",
       "status": "active",
       "directTags": [
-        "nodejs-framework",
+        "backend-framework",
         "types"
       ]
     },
@@ -8577,8 +8573,7 @@
       "repository": "derbyjs/derby",
       "status": "promoted",
       "directTags": [
-        "fullstack",
-        "nodejs-framework"
+        "fullstack"
       ]
     },
     {
@@ -8867,10 +8862,10 @@
       "status": "active",
       "directTags": [
         "baas",
+        "backend-framework",
         "cms",
         "graphql",
         "lowcode",
-        "nodejs-framework",
         "self-hosted",
         "sql",
         "vue"
@@ -9147,8 +9142,7 @@
       "repository": "donejs/donejs",
       "status": "active",
       "directTags": [
-        "fullstack",
-        "nodejs-framework"
+        "fullstack"
       ]
     },
     {
@@ -9717,7 +9711,7 @@
       "repository": "eggjs/egg",
       "status": "active",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -9944,8 +9938,8 @@
       "repository": "elysiajs/elysia",
       "status": "active",
       "directTags": [
+        "backend-framework",
         "bun",
-        "nodejs-framework",
         "websocket"
       ]
     },
@@ -10662,6 +10656,17 @@
       ]
     },
     {
+      "slug": "exact",
+      "name": "Exact",
+      "description": "Agent-native, Rust-based, high-performance way to build apps for web, iOS, Android, macOS, Windows, Linux and terminals",
+      "repository": "expo/exact",
+      "status": "active",
+      "directTags": [
+        "desktop",
+        "mobile"
+      ]
+    },
+    {
       "slug": "excalibur",
       "name": "Excalibur",
       "description": "An easy to use 2D HTML5 game engine written in TypeScript ",
@@ -10755,8 +10760,8 @@
       "repository": "expressjs/express",
       "status": "featured",
       "directTags": [
-        "express",
-        "nodejs-framework"
+        "backend-framework",
+        "express"
       ]
     },
     {
@@ -10837,8 +10842,8 @@
       "repository": "expressots/expressots",
       "status": "active",
       "directTags": [
-        "express",
-        "nodejs-framework"
+        "backend-framework",
+        "express"
       ]
     },
     {
@@ -10945,9 +10950,9 @@
       "repository": "fictionco/fiction",
       "status": "active",
       "directTags": [
+        "backend-framework",
         "cms",
         "fullstack",
-        "nodejs-framework",
         "vue"
       ]
     },
@@ -11170,7 +11175,7 @@
       "repository": "fastify/fastify",
       "status": "featured",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -11193,7 +11198,7 @@
       "repository": "fastify/fastify-vite",
       "status": "active",
       "directTags": [
-        "nodejs-framework",
+        "backend-framework",
         "vite"
       ]
     },
@@ -11310,8 +11315,8 @@
       "repository": "feathersjs/feathers",
       "status": "featured",
       "directTags": [
+        "backend-framework",
         "express",
-        "nodejs-framework",
         "realtime"
       ]
     },
@@ -11643,7 +11648,7 @@
       "repository": "flatiron/flatiron",
       "status": "deprecated",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -11819,7 +11824,7 @@
       "slug": "flowbite",
       "name": "Flowbite",
       "description": "The most popular and open-source library of Tailwind CSS components",
-      "repository": "themesberg/flowbite",
+      "repository": "bergside/flowbite",
       "status": "active",
       "directTags": [
         "component",
@@ -12082,7 +12087,7 @@
       "repository": "FoalTS/foal",
       "status": "active",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -12693,8 +12698,8 @@
       "repository": "nesterow/frontless",
       "status": "deprecated",
       "directTags": [
+        "backend-framework",
         "express",
-        "nodejs-framework",
         "universal"
       ]
     },
@@ -12716,8 +12721,7 @@
       "repository": "frourios/frourio",
       "status": "active",
       "directTags": [
-        "fullstack",
-        "nodejs-framework"
+        "fullstack"
       ]
     },
     {
@@ -12888,7 +12892,7 @@
       "repository": "fusionjs/fusionjs",
       "status": "active",
       "directTags": [
-        "nodejs-framework",
+        "fullstack",
         "react",
         "universal"
       ]
@@ -14135,7 +14139,7 @@
       "directTags": [
         "crdt",
         "db",
-        "nodejs-framework",
+        "decentralized",
         "realtime"
       ]
     },
@@ -14168,7 +14172,7 @@
       "repository": "h3js/h3",
       "status": "active",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -14329,7 +14333,7 @@
       "repository": "hapijs/hapi",
       "status": "featured",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -14401,9 +14405,9 @@
       "repository": "hattipjs/hattip",
       "status": "active",
       "directTags": [
+        "backend-framework",
         "express",
-        "middleware",
-        "nodejs-framework"
+        "middleware"
       ]
     },
     {
@@ -14562,8 +14566,8 @@
       "repository": "herbsjs/herbs",
       "status": "active",
       "directTags": [
-        "microservice",
-        "nodejs-framework"
+        "backend-framework",
+        "microservice"
       ]
     },
     {
@@ -14758,9 +14762,9 @@
       "repository": "honojs/hono",
       "status": "active",
       "directTags": [
+        "backend-framework",
         "bun",
-        "deno",
-        "nodejs-framework"
+        "deno"
       ]
     },
     {
@@ -15029,7 +15033,7 @@
       "repository": "kreteshq/kretes",
       "status": "active",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -15135,7 +15139,7 @@
       "repository": "kartikk221/hyper-express",
       "status": "active",
       "directTags": [
-        "nodejs-framework",
+        "backend-framework",
         "websocket"
       ]
     },
@@ -15199,7 +15203,7 @@
       "repository": "hyperstackjs/hyperstack",
       "status": "active",
       "directTags": [
-        "nodejs-framework",
+        "backend-framework",
         "queue"
       ]
     },
@@ -16213,7 +16217,7 @@
       "repository": "jeasx/jeasx",
       "status": "active",
       "directTags": [
-        "nodejs-framework",
+        "backend-framework",
         "template"
       ]
     },
@@ -17282,9 +17286,9 @@
       "repository": "keystonejs/keystone",
       "status": "active",
       "directTags": [
+        "backend-framework",
         "cms",
-        "express",
-        "nodejs-framework"
+        "express"
       ]
     },
     {
@@ -17447,7 +17451,7 @@
       "repository": "koajs/koa",
       "status": "active",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -17546,7 +17550,7 @@
       "repository": "krakenjs/kraken-js",
       "status": "active",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -17697,7 +17701,7 @@
       "repository": "ladjs/lad",
       "status": "active",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -18693,7 +18697,7 @@
       "repository": "strongloop/loopback",
       "status": "active",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -18703,7 +18707,7 @@
       "repository": "loopbackio/loopback-next",
       "status": "active",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -18958,7 +18962,7 @@
       "repository": "postlight/lux",
       "status": "active",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -19900,8 +19904,7 @@
       "status": "active",
       "directTags": [
         "fullstack",
-        "mongodb",
-        "nodejs-framework"
+        "mongodb"
       ]
     },
     {
@@ -20084,7 +20087,6 @@
       "directTags": [
         "boilerplate",
         "fullstack",
-        "nodejs-framework",
         "react",
         "redux"
       ]
@@ -20138,8 +20140,7 @@
       "directTags": [
         "fullstack",
         "meteor",
-        "mongodb",
-        "nodejs-framework"
+        "mongodb"
       ]
     },
     {
@@ -20203,8 +20204,8 @@
       "repository": "vercel/micro",
       "status": "active",
       "directTags": [
-        "microservice",
-        "nodejs-framework"
+        "backend-framework",
+        "microservice"
       ]
     },
     {
@@ -20999,7 +21000,7 @@
       "repository": "mojolicious/mojo.js",
       "status": "active",
       "directTags": [
-        "nodejs-framework",
+        "backend-framework",
         "realtime",
         "websocket"
       ]
@@ -21021,8 +21022,8 @@
       "repository": "moleculerjs/moleculer",
       "status": "active",
       "directTags": [
-        "microservice",
-        "nodejs-framework"
+        "backend-framework",
+        "microservice"
       ]
     },
     {
@@ -21127,7 +21128,7 @@
       "slug": "moon",
       "name": "Moon",
       "description": "A build system for the JavaScript ecosystem, written in Rust",
-      "repository": "moonrepo/moon",
+      "repository": "titon/moon",
       "status": "active",
       "directTags": [
         "build",
@@ -21215,8 +21216,8 @@
       "repository": "iii-hq/iii",
       "status": "active",
       "directTags": [
+        "backend-framework",
         "cron",
-        "nodejs-framework",
         "self-hosted",
         "workflow"
       ]
@@ -21482,8 +21483,8 @@
       "repository": "nactio/nact",
       "status": "active",
       "directTags": [
-        "microservice",
-        "nodejs-framework"
+        "backend-framework",
+        "microservice"
       ]
     },
     {
@@ -21908,8 +21909,8 @@
       "repository": "nestjs/nest",
       "status": "featured",
       "directTags": [
-        "microservice",
-        "nodejs-framework"
+        "backend-framework",
+        "microservice"
       ]
     },
     {
@@ -21919,7 +21920,7 @@
       "repository": "samchon/nestia",
       "status": "active",
       "directTags": [
-        "nodejs-framework",
+        "backend-framework",
         "openapi",
         "rpc"
       ]
@@ -22462,7 +22463,7 @@
       "repository": "nitrojs/nitro",
       "status": "active",
       "directTags": [
-        "nodejs-framework",
+        "backend-framework",
         "universal"
       ]
     },
@@ -22473,6 +22474,17 @@
       "repository": "margelo/nitro",
       "status": "active",
       "directTags": [
+        "react-native"
+      ]
+    },
+    {
+      "slug": "nitro-ui",
+      "name": "NitroUI",
+      "description": "Build native iOS and Android apps with React and TypeScript",
+      "repository": "margelo/nitro-ui",
+      "status": "active",
+      "directTags": [
+        "mobile",
         "react-native"
       ]
     },
@@ -22530,7 +22542,7 @@
       "repository": "hiowenluke/noapi",
       "status": "active",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -22562,7 +22574,7 @@
       "repository": "keithwhor/nodal",
       "status": "active",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -22572,8 +22584,8 @@
       "repository": "talyssonoc/node-api-boilerplate",
       "status": "active",
       "directTags": [
-        "boilerplate",
-        "nodejs-framework"
+        "backend-framework",
+        "boilerplate"
       ]
     },
     {
@@ -23302,7 +23314,6 @@
       "status": "featured",
       "directTags": [
         "fullstack",
-        "nodejs-framework",
         "ssg",
         "universal",
         "vue"
@@ -23316,7 +23327,6 @@
       "status": "deprecated",
       "directTags": [
         "fullstack",
-        "nodejs-framework",
         "ssg",
         "universal",
         "vue"
@@ -24812,10 +24822,10 @@
       "repository": "payloadcms/payload",
       "status": "active",
       "directTags": [
+        "backend-framework",
         "cms",
         "mongodb",
         "nextjs",
-        "nodejs-framework",
         "react"
       ]
     },
@@ -25615,7 +25625,7 @@
       "repository": "phenax/plasmajs",
       "status": "deprecated",
       "directTags": [
-        "nodejs-framework",
+        "backend-framework",
         "react",
         "universal"
       ]
@@ -25865,7 +25875,7 @@
       "repository": "lukeed/polka",
       "status": "active",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -26551,7 +26561,7 @@
       "slug": "proto",
       "name": "proto",
       "description": "A pluggable multi-language version manager.",
-      "repository": "moonrepo/proto",
+      "repository": "titon/proto",
       "status": "active",
       "directTags": [
         "nvm",
@@ -26702,7 +26712,7 @@
       "repository": "htdangkhoa/pure-http",
       "status": "active",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -27299,9 +27309,9 @@
       "repository": "Sly777/ran",
       "status": "active",
       "directTags": [
+        "backend-framework",
         "caching",
         "graphql",
-        "nodejs-framework",
         "react"
       ]
     },
@@ -30695,8 +30705,7 @@
       "status": "featured",
       "directTags": [
         "fullstack",
-        "graphql",
-        "nodejs-framework"
+        "graphql"
       ]
     },
     {
@@ -30988,7 +30997,6 @@
       "status": "featured",
       "directTags": [
         "fullstack",
-        "nodejs-framework",
         "react",
         "remix"
       ]
@@ -31097,10 +31105,9 @@
       "repository": "remult/remult",
       "status": "active",
       "directTags": [
+        "backend-framework",
         "data",
         "express",
-        "fullstack",
-        "nodejs-framework",
         "rpc",
         "universal"
       ]
@@ -31219,7 +31226,6 @@
       "directTags": [
         "event-sourcing",
         "fullstack",
-        "nodejs-framework",
         "react",
         "redux"
       ]
@@ -31264,7 +31270,7 @@
       "repository": "JKHeadley/rest-hapi",
       "status": "active",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -31286,8 +31292,8 @@
       "repository": "BackendStack21/restana",
       "status": "active",
       "directTags": [
-        "middleware",
-        "nodejs-framework"
+        "backend-framework",
+        "middleware"
       ]
     },
     {
@@ -31307,7 +31313,7 @@
       "repository": "restify/node-restify",
       "status": "active",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -31568,7 +31574,7 @@
       "repository": "rill-js/rill",
       "status": "active",
       "directTags": [
-        "nodejs-framework",
+        "backend-framework",
         "routing",
         "universal"
       ]
@@ -32243,7 +32249,7 @@
       "repository": "balderdashy/sails",
       "status": "active",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -32800,8 +32806,8 @@
       "repository": "franciscop/server",
       "status": "active",
       "directTags": [
-        "express",
-        "nodejs-framework"
+        "backend-framework",
+        "express"
       ]
     },
     {
@@ -33754,7 +33760,7 @@
       "repository": "SocketCluster/socketcluster",
       "status": "active",
       "directTags": [
-        "nodejs-framework",
+        "backend-framework",
         "realtime",
         "websocket"
       ]
@@ -34109,8 +34115,8 @@
       "repository": "spikenail/spikenail",
       "status": "deprecated",
       "directTags": [
-        "graphql",
-        "nodejs-framework"
+        "backend-framework",
+        "graphql"
       ]
     },
     {
@@ -34326,8 +34332,7 @@
       "status": "active",
       "directTags": [
         "bun",
-        "deno",
-        "nodejs-framework"
+        "deno"
       ]
     },
     {
@@ -34642,8 +34647,8 @@
       "repository": "strapi/strapi",
       "status": "featured",
       "directTags": [
-        "cms",
-        "nodejs-framework"
+        "backend-framework",
+        "cms"
       ]
     },
     {
@@ -34787,8 +34792,8 @@
       "repository": "erich-oliveira-winnin/studio",
       "status": "active",
       "directTags": [
-        "microservice",
-        "nodejs-framework"
+        "backend-framework",
+        "microservice"
       ]
     },
     {
@@ -35354,7 +35359,6 @@
       "status": "active",
       "directTags": [
         "fullstack",
-        "nodejs-framework",
         "svelte",
         "vite"
       ]
@@ -36328,10 +36332,10 @@
       "repository": "tenseijs/tensei",
       "status": "active",
       "directTags": [
+        "backend-framework",
         "cms",
         "express",
-        "graphql",
-        "nodejs-framework"
+        "graphql"
       ]
     },
     {
@@ -36756,8 +36760,8 @@
       "repository": "tinyhttp/tinyhttp",
       "status": "active",
       "directTags": [
-        "express",
-        "nodejs-framework"
+        "backend-framework",
+        "express"
       ]
     },
     {
@@ -37080,7 +37084,7 @@
       "repository": "totaljs/framework",
       "status": "active",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -37142,7 +37146,7 @@
       "repository": "trailsjs/trails",
       "status": "deprecated",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -37293,9 +37297,8 @@
       "repository": "trpc/trpc",
       "status": "featured",
       "directTags": [
+        "backend-framework",
         "data",
-        "fullstack",
-        "nodejs-framework",
         "react",
         "rpc",
         "universal",
@@ -37595,8 +37598,8 @@
       "repository": "tsedio/tsed",
       "status": "active",
       "directTags": [
-        "express",
-        "nodejs-framework"
+        "backend-framework",
+        "express"
       ]
     },
     {
@@ -37646,8 +37649,8 @@
       "repository": "lukeautry/tsoa",
       "status": "active",
       "directTags": [
+        "backend-framework",
         "express",
-        "nodejs-framework",
         "openapi"
       ]
     },
@@ -38184,8 +38187,8 @@
       "repository": "MichalLytek/type-graphql",
       "status": "active",
       "directTags": [
-        "graphql",
-        "nodejs-framework"
+        "backend-framework",
+        "graphql"
       ]
     },
     {
@@ -38585,7 +38588,7 @@
       "repository": "umijs/umi",
       "status": "active",
       "directTags": [
-        "nodejs-framework",
+        "backend-framework",
         "react"
       ]
     },
@@ -39799,8 +39802,8 @@
       "repository": "szymmis/vite-express",
       "status": "active",
       "directTags": [
+        "backend-framework",
         "express",
-        "nodejs-framework",
         "vite"
       ]
     },
@@ -40738,9 +40741,9 @@
       "repository": "VulcanJS/Vulcan",
       "status": "active",
       "directTags": [
+        "fullstack",
         "graphql",
         "meteor",
-        "nodejs-framework",
         "realtime"
       ]
     },
@@ -41459,9 +41462,8 @@
       "repository": "thenativeweb/wolkenkit",
       "status": "deprecated",
       "directTags": [
+        "backend-framework",
         "event-sourcing",
-        "fullstack",
-        "nodejs-framework",
         "realtime"
       ]
     },
@@ -42205,7 +42207,7 @@
       "repository": "remoteinterview/zero",
       "status": "deprecated",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
@@ -42303,7 +42305,7 @@
       "repository": "ecyrbe/zodios",
       "status": "active",
       "directTags": [
-        "nodejs-framework"
+        "backend-framework"
       ]
     },
     {
