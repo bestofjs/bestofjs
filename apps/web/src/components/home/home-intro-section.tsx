@@ -1,5 +1,11 @@
 import { linkVariants } from "@/components/ui/link";
-import { currentApp, hostByApp, type WebApp, webApps } from "@/config/apps";
+import {
+  currentApp,
+  excludedTagCodes,
+  hostByApp,
+  type WebApp,
+  webApps,
+} from "@/config/apps";
 import { cn } from "@/lib/utils";
 
 import { TypeWriter } from "./typewriter";
@@ -14,19 +20,26 @@ const introLinkClassName = cn(
   "underline underline-offset-4 hover:decoration-current",
 );
 
+/**
+ * Terms cycled by the animated heading. Each one stays on screen for a few
+ * seconds, so the first ones are those most visitors see. "AI tooling" depends
+ * on the hidden tags: the No AI edition must not advertise what it leaves out.
+ */
+const topics = [
+  "JavaScript",
+  "TypeScript",
+  "CSS",
+  ...(excludedTagCodes.includes("ai") ? [] : ["AI tooling"]),
+  "Node.js",
+  "React",
+  "Vue.js",
+  "Svelte",
+  "Astro",
+  "Vite",
+  "Bun",
+];
+
 export function HomeIntroSection() {
-  const topics = [
-    "JavaScript",
-    "TypeScript",
-    "Node.js",
-    "React",
-    "Vue.js",
-    "Svelte",
-    "Astro",
-    "Bun",
-    "Deno",
-    "CSS-in-JS",
-  ];
   const Intro = introByApp[currentApp];
   return (
     <div className="flex flex-col items-start gap-2">
