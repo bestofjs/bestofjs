@@ -160,7 +160,9 @@
   --logo-color: var(--primary);
   --icon-color: var(--orange-9);
 
-  --link-foreground: var(--orange-11);
+  /* Slightly darker than `--orange-11`, which only reaches 4.28:1 on the sand
+     page background (WCAG AA needs 4.5:1). This one is 4.75:1 there. */
+  --link-foreground: oklch(0.56 0.17 42.74);
   --link-underline: var(--orange-8);
 
   --graphBackgroundColor1: var(--orange-6);
@@ -197,6 +199,8 @@
   --sand-12: oklch(0.9486 0.0027 106.45);
 
   --app-background: var(--sand-1);
+
+  --link-foreground: var(--orange-11);
 
   --background: var(--sand-1);
   --foreground: oklch(0.985 0 0);

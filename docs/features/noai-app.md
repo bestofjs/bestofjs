@@ -4,28 +4,24 @@ Spike for issue #459. Branch: `noai`.
 
 ## Problem
 
-- AI projects flood the JS ecosystem: they dominate Hot Projects, Recently Added and monthly rankings.
-- Part of the audience wants Best of JS without them — not "AI ranked lower", but "AI absent".
-- Filtering them out for everyone is not an option: AI projects are legitimately part of the ecosystem.
-- A `/no-ai` route prefix or a separate app would duplicate routing, layouts and data loading for a site that is ~99% identical.
+- AI projects dominate Hot Projects, Recently Added, and monthly rankings.
+- Some readers want Best of JS with AI projects omitted entirely, while AI projects still belong in the main catalog.
+- A `/no-ai` route prefix or a separate app would duplicate routing, layouts, and data loading for a site that is ~99% identical.
 
 ## Strategy: one codebase, two deployments
 
-- One env var, `BESTOFJS_APP` (`main` | `noai`), decides which app a deployment *is*.
-- A registry (`apps/web/src/config/apps.ts`) maps that key to: excluded tag codes, header badge label, canonical host.
-- Nothing else in the codebase branches on the app. `git diff` between the two deployments is empty — same commit, different env.
-- The domain layer stays app-agnostic: `@repo/core` gains `excludedTagCodes` as an ordinary query parameter (project listings, tag listings, tag counts, related tags). It never learns `noai` exists — the admin app could reuse the same parameter.
-- Bound in exactly one place: `apps/web/src/app/db.ts`, a data façade that pre-binds the deployment's excluded tags to every listing query. Per-call-site passing was the alternative and fails silently — a page that forgets looks normal, it just serves the projects the deployment exists to hide.
-- Editorial exclusions (`TAGS_EXCLUDED_FROM_RANKINGS`) and deployment exclusions **merge**, never replace each other.
-- Tag counts stay truthful: a project carrying a hidden tag stops counting towards the other tags it shares. A tag never advertises a count the listing cannot deliver.
-- `/projects` gains `?ai=1|0`, modelled on the existing `scope` filter: same control on both deployments, only the *default* differs.
-- Project detail pages are unchanged on both. The deployment changes what is **surfaced**, not what exists — which is what makes the `?ai=1` opt-out coherent.
-- Detail pages therefore read `@repo/core` **directly**, not the façade: a dependency graph (and tomorrow, related projects) is a fact about the package, not a curated listing, and a non-AI project depending on an AI one is vanishingly rare. That keeps the whole route app-independent, so it can keep its file-level `"use cache"` keyed by slug alone — no `app` parameter, no `cacheTagForApp`.
-- The façade is for **listings** — what the deployment chooses to put in front of people. Anything reached *from* a project someone already opened is not a listing.
+- `BESTOFJS_APP` (`main` | `noai`) selects the variant for a deployment.
+- `apps/web/src/config/apps.ts` maps that key to excluded tag codes, header badge label, and canonical host. Nothing else in the codebase branches on the app.
+- `@repo/core` stays app-agnostic: listing, tag, tag-count, and related-tag queries accept an `excludedTagCodes` parameter that any consumer (including the admin app) can pass.
+- `apps/web/src/app/db.ts` is a data façade that pre-binds the deployment's excluded tags to every listing query in one place, so individual pages cannot forget to pass them.
+- Editorial exclusions (`TAGS_EXCLUDED_FROM_RANKINGS`) and deployment exclusions are merged.
+- Tag counts exclude hidden projects too, so a tag's count matches its listing.
+- `/projects` supports `?ai=1|0` (modelled on the existing `scope` filter). Both deployments expose the same control with opposite defaults.
+- Project detail pages are identical on both deployments and read `@repo/core` directly instead of the façade. Keeping them app-independent lets `?ai=1` work coherently, preserves package dependency graphs, and keeps the route's file-level `"use cache"` keyed by slug alone (no `app` parameter or `cacheTagForApp`).
 
 ## Naming
 
-Call the two a **variant** of the same app (registry keys already `main` / `noai`):
+Call the two deployments **variants** of the same app:
 
 | Concept | Value | Where |
 | --- | --- | --- |
@@ -36,72 +32,66 @@ Call the two a **variant** of the same app (registry keys already `main` / `noai
 | Badge | none / "No AI" | header |
 | Host | `bestofjs.org` / `noai.bestofjs.org` | `hostByApp` |
 
-Rules:
+Conventions:
 
-- `main` is the unmarked default — no badge, no suffix, identical to today.
-- `noai` (one word, lowercase) everywhere in code, env and host. Never `no-ai` / `noAI` — env validation rejects them on purpose.
-- Avoid "mode", "flavor" and "flag" in code names: today it is a deployment identity, not a runtime toggle.
+- `main` is the unmarked default (no badge, no title suffix).
+- Use `noai` (one word, lowercase) everywhere in code, env, and host. Env validation rejects `no-ai` and `noAI`.
+- Avoid "mode", "flavor", and "flag" in code names while this is a deployment identity rather than a runtime toggle.
 
-## What it means on Vercel
+## Vercel setup
 
-- **Same Git repo, same project code, two Vercel deployments.** The `noai` variant is a deployment whose environment sets `BESTOFJS_APP=noai` — not a fork, not a branch that keeps diverging.
-- Spike setup: set `BESTOFJS_APP=noai` in the Vercel dashboard scoped to the **Preview** environment / the `noai` branch. Long term: a second Vercel project on the same repo, Production env var `noai`, custom domain `noai.bestofjs.org`.
-- Unset defaults to `main`: production and local dev untouched.
-- An out-of-registry value fails env validation and the build stops. Deliberate — a silent fallback to `main` would serve AI projects on the No AI site while looking completely normal.
-- `BESTOFJS_APP` is declared in `turbo.json` `env` so Turbo's build cache is keyed by it (otherwise both variants share one cached build).
-- The build logs the app name (`next.config.ts`), since every symptom of a wrong value looks like a normal site.
-- Next.js `"use cache"` excludes module-scope values from the cache key, so any cached function whose result depends on the deployment must take `app` as a real parameter and tag via `cacheTagForApp()` (`@/server/cache`). Without it, two deployments behind the same cache poison each other. The cheaper answer, where it applies, is to keep the route app-independent instead — see project detail pages above.
-- Data pipeline, DB and static JSON are shared: one backend, one dataset, filtering happens at read time only.
+- Both deployments build from the same repo and commit; the `noai` deployment sets `BESTOFJS_APP=noai`.
+- Spike setup: set `BESTOFJS_APP=noai` in Vercel scoped to the Preview environment / `noai` branch. Long term: a second Vercel project on the same repo with Production env `BESTOFJS_APP=noai` and custom domain `noai.bestofjs.org`.
+- When unset, `BESTOFJS_APP` defaults to `main`. Any unknown value fails env validation and stops the build so a typo cannot silently serve AI projects on the No AI site.
+- `BESTOFJS_APP` is listed in `turbo.json` `env` so Turbo caches each variant separately.
+- `next.config.ts` logs the active app name at build time.
+- Next.js `"use cache"` does not include module-scope values in the cache key, so any cached function whose output depends on the variant must take `app` as a parameter and tag via `cacheTagForApp()` (`@/server/cache`).
+- Backend, DB, and static JSON are shared; filtering happens at read time.
 
 ## Not in this spike
 
-- UI copy, explanations and cross-links between variants (only a header badge + a popover pointing to the other host).
-- Per-deployment `APP_CANONICAL_URL` / sitemap / `alternates.canonical` — see "Indexing" below, which settles the question for now without touching them.
+- Cross-links and explanatory UI copy beyond a header badge and a link to the other host in the home intro.
+- Per-deployment `APP_CANONICAL_URL`, sitemap, or `alternates.canonical` (see Indexing).
 - Hall of Fame and the global project count.
-- Excluding tags beyond `ai`. Not needed: specialized AI tags (`skills`, `mcp`, `ai-agent-framework`, ...) have `ai` as their parent, so excluding `ai` hides their projects too. See `docs/tagging/domains/ai.md`.
+- Excluding tags beyond `ai`. Specialized AI tags (`skills`, `mcp`, `ai-agent-framework`, etc.) have `ai` as their parent, so excluding `ai` hides them too. See `docs/tagging/domains/ai.md`.
 
 ## Indexing
 
-**Best of JS is the canonical app; the variant is not indexed.** Decided because the variant's long-term future is undecided, and it costs one branch in `robots.ts`.
+Only the `main` deployment is indexed while the variant's long-term future is undecided:
 
-- `robots.ts` returns `disallow: "/"` on any non-main deployment, and the usual `allow` + sitemap line on main.
-- `APP_CANONICAL_URL` stays hardcoded to `https://bestofjs.org`. So does `sitemap.ts` — it is simply never crawled on the variant.
-- `og:url` on variant pages points at bestofjs.org, which matches the decision: a share from the No AI site credits Best of JS.
-- No `alternates.canonical` anywhere. Nothing emits one today, and it only matters for a crawlable variant.
-- Distribution is the link from the main site (the popover in the home intro), not search.
-- Upgrade path if the variant proves itself, one line: `APP_CANONICAL_URL = \`https://${hostByApp[currentApp]}\``. Robots, sitemap and every `og:url` follow automatically; consolidating variant pages into bestofjs.org vs. letting them rank on their own then becomes a separate `alternates.canonical` decision.
+- `robots.ts` returns `disallow: "/"` on non-main deployments and the normal `allow` + sitemap on `main`.
+- `APP_CANONICAL_URL` and `sitemap.ts` stay hardcoded to `https://bestofjs.org`. `og:url` on variant pages also points to `bestofjs.org`.
+- No `alternates.canonical` tags are emitted.
+- To make the variant indexable later, change `APP_CANONICAL_URL` to `` `https://${hostByApp[currentApp]}` ``; `robots.ts`, `sitemap.ts`, and `og:url` follow automatically, and `alternates.canonical` can be decided separately.
 
-Agent Markdown (`.md`, `/llms.txt`, `Accept: text/markdown`) runs on the main
-deployment only. See [`markdown-for-agents.md`](./markdown-for-agents.md).
+Agent Markdown (`.md`, `/llms.txt`, `Accept: text/markdown`) runs on the `main` deployment only. See [`markdown-for-agents.md`](./markdown-for-agents.md).
 
 ## Daily refresh
 
-Each deployment has its own cache and its own build, so the daily pipeline has to reach both.
+Each deployment has its own cache and build, so the daily pipeline targets both:
 
-- Cache invalidation alone does not warm entries. `/api/revalidate` uses `revalidateTag(tag, { expire: 0 })`, which empties entries rather than marking them stale, and Next revalidates on request rather than on the call. The build refills the prerendered set (home, `/trends/*`, `/projects`, and the hot slugs from `generateStaticParams`); without it the first visitor after each daily run pays the full render. `{ expire: 0 }` is deliberate — "Trends today" showing yesterday's numbers until the visitor reloads is worse than one slow first hit.
-  - Open alternative: replace the builds with a warming pass that GETs those URLs on each `WEBAPP_URLS` target. No credentials, no second Vercel build, and both hook variables disappear. Not adopted yet — the warming path needs verifying against how Next actually repopulates these entries.
-  - Considered and rejected: skipping the daily build on `noai` altogether, to avoid a second hook. Low traffic makes warming matter *more* per visitor, not less (most page views land on a cold entry), and it makes the two deployments behave differently — the one thing this design exists to avoid. `WEBAPP_URLS` would stay plural regardless.
-- `WEBAPP_URLS` — comma-separated list of deployments to revalidate (`https://bestofjs.org,https://noai.bestofjs.org`). Falls back to the single `WEBAPP_URL`.
-- `FRONTEND_BUILD_WEB_HOOK` / `FRONTEND_NOAI_BUILD_WEB_HOOK` — one Vercel deploy hook per deployment, one variable each. Not a list, unlike `WEBAPP_URLS`: a deploy hook is an opaque token URL, so two concatenated into one value cannot be told apart, and the same hook pasted twice would fire successfully while leaving a deployment unbuilt. Main is required — unset, the task throws before sending anything, exactly as before; its failure fails the task too. `noai` is optional (unset = not deployed) and its failure is logged only — it costs that site a slower first visit, not correctness.
-- Unset = today's behaviour, one target — with one exception. `WEBAPP_URLS` unset falls back to `WEBAPP_URL`, then to `https://bestofjs.org`; `FRONTEND_NOAI_BUILD_WEB_HOOK` unset means main is the only deployment built. `FRONTEND_BUILD_WEB_HOOK` is the exception: it has never been optional, and the task throws without it. Set them wherever the backend tasks run:
-  - the static API Vercel project's env (it runs `static-api-daily`, hence `trigger-build-webapp`) — `WEBAPP_URLS` plus the two hook variables;
-  - a repository **variable** for `update-trends.yml`, which runs `invalidate-trends-cache` — `WEBAPP_URLS` only. A variable, not a secret: these are the deployments' public URLs, and masking them would print `***` in the revalidation log. Neither is ambient env in Actions — both are mapped in that workflow's `env:` block, so a new one needs a line there too.
-- Tag names are unchanged: `revalidateTag()` runs inside the deployment that receives the request, so the `app` tag appended by `cacheTagForApp` separates cache *entries*, not these calls.
-- Failures are per-target, at two different thresholds. Cache invalidation: one deployment failing does not stop the others, and the task throws only when every target failed for a tag. Build hooks: main failing throws even if `noai` succeeded, while `noai` failing is an error line and nothing more.
-- Operational cost, honestly: a second deploy hook and URL to keep in sync, and a daily build of a second Vercel project.
+- `/api/revalidate` calls `revalidateTag(tag, { expire: 0 })` so stale daily numbers are never served, which means entries are emptied rather than warmed. The daily Vercel build repopulates the prerendered set (home, `/trends/*`, `/projects`, and hot slugs from `generateStaticParams`) so the first visitor does not pay the cold render cost.
+  - Open alternative: replace the builds with a warming pass that GETs those URLs on each `WEBAPP_URLS` target (needs verification against how Next repopulates these entries).
+  - Skipping the daily build on `noai` was rejected because low traffic makes cold hits more likely per visitor and diverges deployment behavior.
+- `WEBAPP_URLS`: comma-separated list of deployments to revalidate (e.g. `https://bestofjs.org,https://noai.bestofjs.org`). Falls back to `WEBAPP_URL`, then `https://bestofjs.org`. One failing target does not stop the others; the task only throws if every target fails for a tag.
+- `FRONTEND_BUILD_WEB_HOOK` and `FRONTEND_NOAI_BUILD_WEB_HOOK`: separate Vercel deploy hooks (kept separate because hook URLs are opaque tokens that are easy to duplicate by mistake). `FRONTEND_BUILD_WEB_HOOK` is required and its failure fails the task. `FRONTEND_NOAI_BUILD_WEB_HOOK` is optional (unset = skip) and its failure is logged only.
+- Where to set them:
+  - Static API Vercel project env (runs `static-api-daily` / `trigger-build-webapp`): `WEBAPP_URLS`, `FRONTEND_BUILD_WEB_HOOK`, `FRONTEND_NOAI_BUILD_WEB_HOOK`.
+  - GitHub repository variable for `update-trends.yml` (runs `invalidate-trends-cache`): `WEBAPP_URLS`. Use a variable rather than a secret so public URLs are not masked in logs, and map it in the workflow's `env:` block.
+- Revalidation tag names are unchanged: `revalidateTag()` runs inside the target deployment, where `cacheTagForApp` already scopes cache entries.
+- Operational cost: a second deploy hook and URL to maintain, plus a daily build of a second Vercel project.
 
 ## Known gaps
 
-- Global counts on the home page (`MoreProjectsSection`) come from `getProjectsStats()`, which has no excluded-tag predicate: the No AI deployment announces a total that includes AI projects, while its `/projects` listing is smaller. Same root cause as the out-of-scope items above — the stats service needs the `excludedTagCodes` parameter the listing queries got.
-- Some archived ranking entries have `slug: null` because their projects no longer exist in the catalog. They cannot be resolved against the DB and are skipped.
-- A hidden tag's chip on a project page links to `/projects?tags=ai`, which renders an empty list under an "All Projects" heading — the tag is filtered out of `findTags()`, so it is not even shown as a removable chip. The hover card works (see below); the click-through does not. Fixing it means detail-page chips linking to `?tags=ai&ai=1`, which is more plumbing than the spike needs.
-- `findTagsWithProjects()` in the façade still has no `showExcludedTags` opt-out. No caller needs one today; add it if a tag page ever gets the same opt-out. `findTagWithProjects()` has one — `/api/tags/[slug]` passes it when the requested code is one this deployment hides, so a project page's raw `ai` chip gets a working hover card instead of a 404. Listings are unaffected: they never link to a hidden tag, and hover cards for visible tags keep their curated counts and top projects.
+- Global counts on the home page (`MoreProjectsSection`) come from `getProjectsStats()`, which does not accept `excludedTagCodes` yet. The No AI home page therefore shows the full catalog total while `/projects` lists fewer projects.
+- Archived ranking entries with `slug: null` (projects removed from the catalog) cannot be resolved against the DB and are skipped.
+- Clicking a hidden tag's chip on a project page goes to `/projects?tags=ai`, which renders an empty list under "All Projects" because `findTags()` filters out hidden tags. Fixing this requires detail-page chips to link to `?tags=ai&ai=1`.
+- `findTagsWithProjects()` in the façade has no `showExcludedTags` opt-out yet (no caller needs it). `findTagWithProjects()` does: `/api/tags/[slug]` passes it for hidden tags so hover cards on project pages still resolve instead of 404ing.
 
 ## Future: a "No AI" mode inside the main app
 
-The deployment approach was chosen mainly to avoid changing the main UI. It does not close that door:
+If this later becomes a user preference (cookie or account setting) in the main app:
 
-- The filtering already lives in a query parameter (`excludedTagCodes`) and a single façade — not in the deployment.
-- A user-level preference (cookie or account setting) would only replace *where* `excludedTagCodes` comes from in `config/apps.ts` / `app/db.ts`. Pages, core and queries stay as they are.
-- `?ai=1|0` on `/projects` is already the per-request version of that toggle.
-- What a mode would additionally need: UI to set it, a cache key per preference instead of per deployment, and a decision on what the shared static JSON / OG images do.
+- Filtering already lives in `excludedTagCodes` and the `apps/web/src/app/db.ts` façade; only the source of `excludedTagCodes` would change.
+- `/projects?ai=1|0` already provides the per-request toggle.
+- Remaining work would be the preference UI, keying caches by preference instead of deployment, and deciding how shared static JSON and OG images behave.

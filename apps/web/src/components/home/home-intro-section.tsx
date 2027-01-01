@@ -1,22 +1,45 @@
 import { linkVariants } from "@/components/ui/link";
-import { currentApp, hostByApp, type WebApp, webApps } from "@/config/apps";
+import {
+  currentApp,
+  excludedTagCodes,
+  hostByApp,
+  type WebApp,
+  webApps,
+} from "@/config/apps";
+import { cn } from "@/lib/utils";
 
-import { AiToolingInfo } from "./ai-tooling-info";
 import { TypeWriter } from "./typewriter";
 
+/**
+ * Always underlined, unlike other links: inside a sentence, color alone barely
+ * sets the link apart from the muted text around it. Hovering darkens the
+ * underline to the text color.
+ */
+const introLinkClassName = cn(
+  linkVariants(),
+  "underline underline-offset-4 hover:decoration-current",
+);
+
+/**
+ * Terms cycled by the animated heading. Each one stays on screen for a few
+ * seconds, so the first ones are those most visitors see. "AI tooling" depends
+ * on the hidden tags: the No AI edition must not advertise what it leaves out.
+ */
+const topics = [
+  "JavaScript",
+  "TypeScript",
+  "CSS",
+  ...(excludedTagCodes.includes("ai") ? [] : ["AI tooling"]),
+  "Node.js",
+  "React",
+  "Vue.js",
+  "Svelte",
+  "Astro",
+  "Vite",
+  "Bun",
+];
+
 export function HomeIntroSection() {
-  const topics = [
-    "JavaScript",
-    "TypeScript",
-    "Node.js",
-    "React",
-    "Vue.js",
-    "Svelte",
-    "Astro",
-    "Bun",
-    "Deno",
-    "CSS-in-JS",
-  ];
   const Intro = introByApp[currentApp];
   return (
     <div className="flex flex-col items-start gap-2">
@@ -32,23 +55,34 @@ export function HomeIntroSection() {
 
 /**
  * The intro is the one piece of copy that cannot be a per-app string: the two
- * deployments say structurally different things, one with a popover and one
- * with a link. A lookup table keeps that difference declarative — still no
- * `if (isNoAI)` — while leaving the markup where markup belongs rather than in
- * `config/apps`.
+ * deployments say structurally different things, each linking to the other. A
+ * lookup table keeps that difference declarative — still no `if (isNoAI)` —
+ * while leaving the markup where markup belongs rather than in `config/apps`.
  */
 const introByApp: Record<WebApp, () => React.ReactNode> = {
   [webApps.MAIN]: MainIntro,
   [webApps.NOAI]: NoAiIntro,
 };
 
+/**
+ * One line of description, no list of topics: the animated heading already
+ * cycles through them, and "Why Best of JS?" further down covers the rest. That
+ * leaves the second line for the No AI pointer, in plain sight, without pushing
+ * the rankings down.
+ */
 function MainIntro() {
   return (
     <>
-      A place to find the best open source projects related to the web platform:
+      A curated catalog of open source web projects, with daily GitHub trends.
       <br />
-      JS, HTML, CSS, but also TypeScript, Node.js, Deno, Bun, AI tooling...
-      <AiToolingInfo host={hostByApp[webApps.NOAI]} />
+      Prefer a version without AI projects? Try the{" "}
+      <a
+        href={`https://${hostByApp[webApps.NOAI]}`}
+        className={introLinkClassName}
+      >
+        No AI edition
+      </a>
+      .
     </>
   );
 }
@@ -62,7 +96,10 @@ function NoAiIntro() {
   return (
     <>
       The <strong className="font-semibold">No AI</strong> version of{" "}
-      <a href={`https://${hostByApp[webApps.MAIN]}`} className={linkVariants()}>
+      <a
+        href={`https://${hostByApp[webApps.MAIN]}`}
+        className={introLinkClassName}
+      >
         Best of JS
       </a>
       :
