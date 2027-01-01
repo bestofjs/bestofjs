@@ -1,11 +1,10 @@
 import { schema } from "@repo/core";
 import { eq, not } from "@repo/core/drizzle";
-import { flattenSnapshots } from "@repo/core/services/projects";
 import {
   computeActivityScore,
   computePopularityScore,
 } from "@repo/core/services/repo-trends";
-import { computeTrends } from "@repo/core/services/snapshots";
+import { getRepoSnapshotTrends } from "@repo/core/services/snapshots";
 
 import { createTask } from "@/task-runner";
 
@@ -16,7 +15,7 @@ export const updateRepoTrendsTask = createTask({
   run: async ({ db, processRepos, logger }) => {
     return await processRepos(
       async (repo) => {
-        const trends = computeTrends(flattenSnapshots(repo.snapshots));
+        const { trends } = await getRepoSnapshotTrends(db, repo);
         const popularityScore = computePopularityScore(trends);
         const activityScore = computeActivityScore({
           lastCommit: repo.last_commit,

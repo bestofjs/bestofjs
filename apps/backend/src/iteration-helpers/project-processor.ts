@@ -4,6 +4,7 @@ import {
   type ProjectDetails,
   ProjectService,
 } from "@repo/core/services/projects";
+import type { SnapshotMode } from "@repo/core/services/snapshots";
 import { findEffectiveTagsByProjectIds } from "@repo/core/services/tags";
 
 import type { TaskLoopOptions, TaskRunnerContext } from "@/task-types";
@@ -72,8 +73,11 @@ export class ProjectProcessor extends ItemProcessor<ProjectDetails> {
     return ids;
   }
 
-  async getItemById(id: string) {
-    const project = await this.service.getProjectWithDirectTagsById(id);
+  async getItemById(id: string, snapshots?: SnapshotMode) {
+    const project = await this.service.getProjectWithDirectTagsById(
+      id,
+      snapshots,
+    );
     if (!project) throw new Error(`Project not found by id: ${id}`);
     return {
       ...project,

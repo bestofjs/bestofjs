@@ -32,7 +32,10 @@ async function ViewProjectPageContent(props: PageProps) {
   await connection();
   const { slug } = await props.params;
 
-  const project = await projectService.getProjectWithDirectTagsBySlug(slug);
+  const project = await projectService.getProjectWithDirectTagsBySlug(
+    slug,
+    "all",
+  );
   const allTags = await getAllTags();
 
   if (!project) {

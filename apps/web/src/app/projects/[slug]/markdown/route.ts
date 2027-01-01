@@ -1,6 +1,5 @@
 import {
   getProjectDescription,
-  getProjectTrends,
   getProjectURL,
 } from "@repo/core/services/projects";
 
@@ -33,7 +32,7 @@ ${project.packages.map((pkg) => `- Package: ${link(pkg.name, `https://www.npmjs.
 ## Trends
 
 ${
-  Object.entries(getProjectTrends(project.repo.snapshots))
+  Object.entries(project.snapshotTrends)
     .filter(([, value]) => value != null)
     .map(([period, value]) => `- ${text(period)}: ${text(value)}`)
     .join("\n") || "Trend data unavailable."

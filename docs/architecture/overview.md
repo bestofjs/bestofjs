@@ -87,6 +87,35 @@ The PostgreSQL database is accessed through the `@repo/core` package, which prov
 
 Sources: [packages/core/package.json](../../packages/core/package.json) [packages/core/drizzle/meta/0000\_snapshot.json](../../packages/core/drizzle/meta/0000_snapshot.json)
 
+### Loading snapshot history
+
+Each snapshot row contains a repository's daily star counts for one calendar year.
+The initial read stays small as the archive grows.
+
+- `recent` is the default. It loads the Tokyo calendar year containing the date
+  400 days ago, plus any newer years. In January this can reach two years back,
+  so a December 31 sample can use a baseline from the previous December.
+- `none` skips snapshot rows in `update-github-data`, `update-package-data`,
+  `update-bundle-size`, and `update-project-trends`. GitHub updates read the
+  snapshot row for the current year separately when writing a daily sample.
+- `all` supplies historical inputs to Rising Stars and monthly rankings for any
+  requested year. The admin project detail page uses it for the year-by-year tables.
+
+`update-repo-trends`, `build-static-api`, and the shared HTML and Markdown loader
+for non-deprecated projects start with `recent`. If the yearly delta is missing,
+they fetch older rows one year at a time, newest first, until they find a sample at
+least 365 days before the repo's latest sample or exhaust its history. Sparse
+history can require extra queries. Recovering that baseline keeps cold-project
+filtering consistent. [Trend fallback](../../packages/core/src/services/snapshots/repo-trends.ts)
+
+Public monthly charts, deprecated project pages, the homepage featured carousel,
+and `/api/featured-projects` use the initial window. The carousel highlights
+projects selected with `featured` status at the daily refresh and shows a daily
+delta when available. Missing deltas are acceptable on deprecated pages and in
+featured results when their sampling history is stale or sparse. The featured
+API can omit a yearly delta even when the latest sample is recent if the only
+qualifying baseline falls outside the window. [Featured query](../../packages/core/src/services/projects/find-featured.ts)
+
 ## Static API Generation
 
 A key architectural feature of Best of JS is the generation of static JSON files that serve as the API for the frontend applications. This approach improves performance and reduces database load.

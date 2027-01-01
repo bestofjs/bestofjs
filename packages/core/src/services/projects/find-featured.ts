@@ -1,8 +1,9 @@
-import { and, asc, desc, inArray } from "drizzle-orm";
+import { and, desc, inArray } from "drizzle-orm";
 
 import type { DB } from "../../index";
 import * as schema from "../../schema";
 import { computeTrends } from "../snapshots/compute-trends";
+import { snapshotRelation } from "../snapshots/query";
 import type { Snapshot } from "../snapshots/types";
 import { findEffectiveTagsByProjectIds } from "../tags/effective";
 import { selectProjectIdsHavingAnyTag } from "./find";
@@ -51,10 +52,7 @@ export async function findFeaturedProjects(
     with: {
       repo: {
         with: {
-          snapshots: {
-            orderBy: asc(schema.snapshots.year),
-            columns: { year: true, months: true },
-          },
+          snapshots: snapshotRelation(),
         },
       },
     },

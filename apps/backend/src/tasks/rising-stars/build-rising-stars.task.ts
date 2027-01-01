@@ -85,6 +85,7 @@ export const buildRisingStarsTask = createTask({
         };
       },
       {
+        snapshots: "all",
         where: inArray(
           schema.repos.id,
           context.db

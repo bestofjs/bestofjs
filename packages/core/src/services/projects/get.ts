@@ -1,12 +1,20 @@
-import { asc, eq } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import type { PgColumn } from "drizzle-orm/pg-core";
 import invariant from "tiny-invariant";
-import { z } from "zod";
 
 import type { DB } from "../../index";
 import * as schema from "../../schema";
+import { snapshotRelation } from "../snapshots/query";
+import { snapshotsSchema } from "../snapshots/schema";
+import type { SnapshotMode } from "../snapshots/types";
 import { findEffectiveTagsByProjectIds } from "../tags/effective";
 import { starsExpression } from "./find-with-trends";
+
+export {
+  type MonthSnapshots,
+  type OneYearSnapshots,
+  snapshotsSchema,
+} from "../snapshots/schema";
 
 export type ProjectData = typeof schema.projects.$inferSelect;
 
@@ -16,8 +24,8 @@ export type ProjectCardData = NonNullable<
 
 /**
  * The handful of fields a project's OG image renders: logo, name, description,
- * star total and weekly delta. Deliberately not `getProjectBySlug()`, which
- * loads every yearly snapshot row, the tags and the packages to draw one card.
+ * star total and weekly delta. `getProjectBySlug()` also loads recent
+ * snapshots, tags and packages for the project page.
  *
  * `repo_trends` is LEFT-joined so a deprecated project (no trends row) still
  * gets an image, with `starsExpression` falling back to `repos.stars`.
@@ -53,33 +61,43 @@ export class ProjectService {
     this.db = db;
   }
 
-  async getProjectBySlug(slug: string) {
+  async getProjectBySlug(slug: string, snapshots?: SnapshotMode) {
     const project = await this.getDirectProjectByKey(
       schema.projects.slug,
       slug,
+      snapshots,
     );
     return await this.withEffectiveTags(project);
   }
 
-  async getProjectWithDirectTagsBySlug(slug: string) {
-    return await this.getDirectProjectByKey(schema.projects.slug, slug);
+  async getProjectWithDirectTagsBySlug(slug: string, snapshots?: SnapshotMode) {
+    return await this.getDirectProjectByKey(
+      schema.projects.slug,
+      slug,
+      snapshots,
+    );
   }
 
-  async getProjectWithDirectTagsById(id: string) {
-    return await this.getDirectProjectByKey(schema.projects.id, id);
+  async getProjectWithDirectTagsById(id: string, snapshots?: SnapshotMode) {
+    return await this.getDirectProjectByKey(schema.projects.id, id, snapshots);
   }
 
-  async getProjectById(id: string) {
+  async getProjectById(id: string, snapshots?: SnapshotMode) {
     const directProject = await this.getDirectProjectByKey(
       schema.projects.id,
       id,
+      snapshots,
     );
     const project = await this.withEffectiveTags(directProject);
     if (!project) throw new Error(`Project not found by id: ${id}`);
     return project;
   }
 
-  private async getDirectProjectByKey(key: PgColumn, value: string) {
+  private async getDirectProjectByKey(
+    key: PgColumn,
+    value: string,
+    snapshotMode?: SnapshotMode,
+  ) {
     const project = await this.db.query.projects.findFirst({
       where: eq(key, value),
       with: {
@@ -94,13 +112,7 @@ export class ProjectService {
                 yearly: true,
               },
             },
-            snapshots: {
-              orderBy: asc(schema.snapshots.year),
-              columns: {
-                year: true,
-                months: true,
-              },
-            },
+            snapshots: snapshotRelation(snapshotMode),
           },
         },
         projectsToTags: {
@@ -115,7 +127,7 @@ export class ProjectService {
     });
     if (!project) return null;
     invariant(project?.repo);
-    const snapshots = snapshotsSchema.parse(project?.repo?.snapshots);
+    const snapshots = snapshotsSchema.parse(project.repo.snapshots ?? []);
     const repo = {
       ...project.repo,
       full_name: project.repo.owner + "/" + project.repo.name,
@@ -146,24 +158,3 @@ export type ProjectDetails = NonNullable<
 export type DirectProjectDetails = NonNullable<
   Awaited<ReturnType<ProjectService["getProjectWithDirectTagsBySlug"]>>
 >;
-
-const MonthSchema = z.object({
-  month: z.number(),
-  snapshots: z.array(
-    z.object({
-      day: z.number(),
-      stars: z.number(),
-    }),
-  ),
-});
-
-const snapshotSchema = z.object({
-  year: z.number(),
-  months: z.array(MonthSchema),
-});
-
-export type MonthSnapshots = z.infer<typeof MonthSchema>;
-
-export const snapshotsSchema = z.array(snapshotSchema);
-
-export type OneYearSnapshots = z.infer<typeof snapshotSchema>;

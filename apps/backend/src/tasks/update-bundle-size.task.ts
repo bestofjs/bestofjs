@@ -33,7 +33,10 @@ export const updateBundleSizeTask = createTask({
           meta: resultCounts,
         };
       },
-      { where: notInArray(schema.projects.status, ["deprecated"]) },
+      {
+        where: notInArray(schema.projects.status, ["deprecated"]),
+        snapshots: "none",
+      },
     );
 
     return results;

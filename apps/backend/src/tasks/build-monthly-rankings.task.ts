@@ -77,7 +77,10 @@ export const buildMonthlyRankingsTask = createTask({
         };
         return { data, meta: { success: true } };
       },
-      { where: notInArray(schema.projects.status, ["deprecated"]) },
+      {
+        where: notInArray(schema.projects.status, ["deprecated"]),
+        snapshots: "all",
+      },
     );
 
     const projects = uniqBy(
