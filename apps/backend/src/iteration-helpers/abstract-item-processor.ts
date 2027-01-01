@@ -3,6 +3,7 @@ import pThrottle from "p-throttle";
 import prettyMilliseconds from "pretty-ms";
 
 import type { SQL } from "@repo/core/drizzle";
+import type { SnapshotMode } from "@repo/core/services/snapshots";
 
 import type { TaskLoopOptions, TaskRunnerContext } from "@/task-types";
 
@@ -10,6 +11,7 @@ import { aggregateResults, type MetaResult } from "./utils";
 
 type QueryOptions = {
   where?: SQL;
+  snapshots?: SnapshotMode;
 };
 
 export abstract class ItemProcessor<T> {
@@ -18,7 +20,7 @@ export abstract class ItemProcessor<T> {
 
   abstract readonly type: string;
   abstract getAllItemsIds(where?: SQL): Promise<string[]>;
-  abstract getItemById(id: string): Promise<T>;
+  abstract getItemById(id: string, snapshots?: SnapshotMode): Promise<T>;
   abstract toString(item: T): string;
 
   constructor(context: TaskRunnerContext, loopOptions: TaskLoopOptions) {
@@ -32,7 +34,7 @@ export abstract class ItemProcessor<T> {
   ) {
     const { logger } = this.context;
     const { concurrency, throttleInterval } = this.loopOptions;
-    const { where } = options || {};
+    const { where, snapshots } = options ?? {};
 
     const throttle = pThrottle({
       limit: 1,
@@ -51,7 +53,7 @@ export abstract class ItemProcessor<T> {
     const results = await pMap(
       ids,
       async (id, index) => {
-        const item = await this.getItemById(id);
+        const item = await this.getItemById(id, snapshots);
         try {
           logger.debug(
             `> Processing ${this.type} #${index + 1}`,

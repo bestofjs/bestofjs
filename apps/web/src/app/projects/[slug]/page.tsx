@@ -4,11 +4,9 @@ import { uniq } from "es-toolkit";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import type { ProjectDetails } from "@repo/core/services/projects";
-
 import { markdownMetadata } from "@/server/markdown/metadata";
 
-import { getProjectDetailsData } from "./page-data";
+import { getProjectDetailsData, type ProjectPageData } from "./page-data";
 import { ProjectDetailsGitHubCard } from "./project-details-github/github-card";
 import { ProjectHeader } from "./project-header";
 import { ReadmeCard } from "./project-readme/project-readme";
@@ -101,7 +99,7 @@ export async function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
 }
 
-async function ProjectDetailsCards({ project }: { project: ProjectDetails }) {
+async function ProjectDetailsCards({ project }: { project: ProjectPageData }) {
   const packageName = project.packages?.[0]?.name;
   return (
     <>

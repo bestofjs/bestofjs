@@ -28,58 +28,61 @@ export const updateProjectTrendsTask = createTask({
     );
     logger.info(`Loaded ${repoTrendsByRepoId.size} repo_trends rows`);
 
-    return await processProjects(async (project) => {
-      const primaryPackage = pickPrimaryPackage(project.packages);
-      const monthlyDownloads = primaryPackage?.monthlyDownloads ?? null;
-      const usageScore = computeUsageScore(monthlyDownloads);
+    return await processProjects(
+      async (project) => {
+        const primaryPackage = pickPrimaryPackage(project.packages);
+        const monthlyDownloads = primaryPackage?.monthlyDownloads ?? null;
+        const usageScore = computeUsageScore(monthlyDownloads);
 
-      const repoTrend = repoTrendsByRepoId.get(project.repoId);
-      const popularityScore = repoTrend?.popularityScore ?? 0;
-      const activityScore = repoTrend?.activityScore ?? 0;
+        const repoTrend = repoTrendsByRepoId.get(project.repoId);
+        const popularityScore = repoTrend?.popularityScore ?? 0;
+        const activityScore = repoTrend?.activityScore ?? 0;
 
-      const relevanceScore = computeRelevanceScore({
-        popularityScore,
-        activityScore,
-        usageScore: primaryPackage ? usageScore : undefined,
-        isDeprecated: project.status === "deprecated",
-      });
+        const relevanceScore = computeRelevanceScore({
+          popularityScore,
+          activityScore,
+          usageScore: primaryPackage ? usageScore : undefined,
+          isDeprecated: project.status === "deprecated",
+        });
 
-      const recordData = {
-        projectId: project.id,
-        packageName: primaryPackage?.name ?? null,
-        monthlyDownloads,
-        usageScore,
-        relevanceScore,
-      };
-
-      if (!dryRun) {
-        await db
-          .insert(schema.projectTrends)
-          .values(recordData)
-          .onConflictDoUpdate({
-            target: schema.projectTrends.projectId,
-            set: { ...recordData, updatedAt: new Date() },
-          });
-      }
-
-      logger.debug(
-        dryRun
-          ? "project_trends scores (dry run, no write)"
-          : "project_trends upserted",
-        {
-          slug: project.slug,
-          packageName: recordData.packageName,
+        const recordData = {
+          projectId: project.id,
+          packageName: primaryPackage?.name ?? null,
           monthlyDownloads,
           usageScore,
           relevanceScore,
-        },
-      );
+        };
 
-      return {
-        data: null,
-        meta: { updated: !dryRun, kept: relevanceScore >= 0 },
-      };
-    });
+        if (!dryRun) {
+          await db
+            .insert(schema.projectTrends)
+            .values(recordData)
+            .onConflictDoUpdate({
+              target: schema.projectTrends.projectId,
+              set: { ...recordData, updatedAt: new Date() },
+            });
+        }
+
+        logger.debug(
+          dryRun
+            ? "project_trends scores (dry run, no write)"
+            : "project_trends upserted",
+          {
+            slug: project.slug,
+            packageName: recordData.packageName,
+            monthlyDownloads,
+            usageScore,
+            relevanceScore,
+          },
+        );
+
+        return {
+          data: null,
+          meta: { updated: !dryRun, kept: relevanceScore >= 0 },
+        };
+      },
+      { snapshots: "none" },
+    );
   },
 });
 

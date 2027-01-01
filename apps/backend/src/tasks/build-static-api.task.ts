@@ -5,11 +5,13 @@ import { eq, notInArray } from "@repo/core/drizzle";
 import {
   getPackageData,
   getProjectDescription,
-  getProjectTrends,
   getProjectURL,
   type ProjectDetails,
 } from "@repo/core/services/projects";
-import { normalizeDate } from "@repo/core/services/snapshots";
+import {
+  getRepoSnapshotTrends,
+  normalizeDate,
+} from "@repo/core/services/snapshots";
 
 import { truncate } from "@/shared/utils";
 import { createTask } from "@/task-runner";
@@ -40,10 +42,9 @@ export const buildStaticApiTask = createTask({
       const repo = project.repo;
 
       if (!repo) throw new Error("No repo found");
-      if (!repo.snapshots?.length)
-        return { data: null, meta: { "no snapshot": true } };
+      const { trends, hasSnapshots } = await getRepoSnapshotTrends(db, repo);
+      if (!hasSnapshots) return { data: null, meta: { "no snapshot": true } };
 
-      const trends = getProjectTrends(repo.snapshots);
       const tags = project.tags.map((tag) => tag.code);
 
       // optional data

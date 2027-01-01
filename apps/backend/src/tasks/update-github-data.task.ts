@@ -54,7 +54,10 @@ export const updateGitHubDataTask = createTask({
           data: { stars: repo.stars },
         };
       },
-      { where: not(eq(schema.projects.status, "deprecated")) },
+      {
+        where: not(eq(schema.projects.status, "deprecated")),
+        snapshots: "none",
+      },
     );
   },
 });

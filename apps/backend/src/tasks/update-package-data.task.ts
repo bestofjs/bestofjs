@@ -34,7 +34,10 @@ export const updatePackageDataTask = createTask({
           },
         };
       },
-      { where: notInArray(schema.projects.status, ["deprecated"]) },
+      {
+        where: notInArray(schema.projects.status, ["deprecated"]),
+        snapshots: "none",
+      },
     );
 
     return results;

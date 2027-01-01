@@ -8,9 +8,7 @@ import {
 import {
   getLicenseLongName,
   getProjectMonthlyTrends,
-  getProjectTrends,
   isGPLProject,
-  type OneYearSnapshots,
   type ProjectDetails,
 } from "@repo/core/services/projects";
 
@@ -27,10 +25,11 @@ import { Card, CardBody, CardContent, CardHeader } from "@/components/ui/card";
 import { fromNow } from "@/helpers/from-now";
 import { formatNumber } from "@/helpers/numbers";
 
+import type { ProjectPageData } from "../page-data";
 import { MonthlyTrendsChart } from "./monthly-trends-chart";
 
 type Props = {
-  project: ProjectDetails;
+  project: ProjectPageData;
 };
 export const ProjectDetailsGitHubCard = ({ project }: Props) => {
   const {
@@ -59,7 +58,7 @@ export const ProjectDetailsGitHubCard = ({ project }: Props) => {
           </CardContent>
         )}
         <CardContent>
-          <GitHubTrendsSummary snapshots={snapshots} />
+          <GitHubTrendsSummary trends={project.snapshotTrends} />
         </CardContent>
       </CardBody>
     </Card>
@@ -154,11 +153,10 @@ const summaryItems: SummaryItem[] = [
 ];
 
 const GitHubTrendsSummary = ({
-  snapshots,
+  trends,
 }: {
-  snapshots: OneYearSnapshots[];
+  trends: ProjectPageData["snapshotTrends"];
 }) => {
-  const trends = getProjectTrends(snapshots);
   const items = summaryItems.filter(({ category }) => {
     const value = trends[category];
     return value !== undefined && value !== null;

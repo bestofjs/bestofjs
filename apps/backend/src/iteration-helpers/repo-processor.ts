@@ -1,6 +1,10 @@
 import { type DB, schema } from "@repo/core";
 import { and, asc, desc, eq, type SQL } from "@repo/core/drizzle";
 import { snapshotsSchema } from "@repo/core/services/projects";
+import {
+  type SnapshotMode,
+  snapshotRelation,
+} from "@repo/core/services/snapshots";
 import { findEffectiveTagsByProjectIds } from "@repo/core/services/tags";
 
 import { ItemProcessor } from "./abstract-item-processor";
@@ -57,21 +61,19 @@ export class RepoProcessor extends ItemProcessor<Repo> {
     return ids;
   }
 
-  async getItemById(id: string) {
-    return await findRepoById(this.context.db, id);
+  async getItemById(id: string, snapshots?: SnapshotMode) {
+    return await findRepoById(this.context.db, id, snapshots);
   }
 }
 
-async function findRepoById(db: DB, id: string) {
+async function findRepoById(db: DB, id: string, snapshotMode?: SnapshotMode) {
   const repo = await db.query.repos.findFirst({
     where: eq(schema.repos.id, id),
     with: {
       projects: {
         orderBy: asc(schema.projects.priority),
       },
-      snapshots: {
-        orderBy: asc(schema.snapshots.year),
-      },
+      snapshots: snapshotRelation(snapshotMode),
     },
   });
 
@@ -87,7 +89,7 @@ async function findRepoById(db: DB, id: string) {
     return { ...project, tags };
   });
 
-  const snapshots = snapshotsSchema.parse(repo.snapshots);
+  const snapshots = snapshotsSchema.parse(repo.snapshots ?? []);
   const full_name = repo.owner + "/" + repo.name;
 
   return { ...repo, full_name, snapshots, projects };
