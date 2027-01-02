@@ -1,6 +1,9 @@
-const dataDir = process.env.MONGODB_DATA_FOLDER;
-if (!dataDir) {
-  throw new Error("Missing MONGODB_DATA_FOLDER environment variable");
+function getDataDir() {
+  const dataDir = process.env.MONGODB_DATA_FOLDER;
+  if (!dataDir) {
+    throw new Error("Missing MONGODB_DATA_FOLDER environment variable");
+  }
+  return dataDir;
 }
 
 export type MongoTag = {
@@ -69,7 +72,7 @@ export type MongoDateNumber = { $numberLong: string };
 export type MongoDateCompact = string;
 export type MongoDate = { $date: MongoDateNumber | MongoDateCompact };
 
-export type MongoSnapshot = {
+type MongoSnapshot = {
   _id: { $oid: string };
   project: { $oid: string };
   year: number;
@@ -80,7 +83,7 @@ export type MongoSnapshot = {
 
 type MonthData = {
   month: number;
-  snapshots: { day: number; stars: number }[];
+  snapshots: { day: number; stars: number | null }[];
 };
 
 export type Hero = {
@@ -137,33 +140,28 @@ export function fetchNonDeprecatedProjects() {
 const backupPrefix = "bestofjs-db1";
 
 export async function fetchAllProjects() {
-  const path = `${dataDir}/${backupPrefix}.projects.json`;
+  const path = `${getDataDir()}/${backupPrefix}.projects.json`;
   const file = Bun.file(path);
   const contents = await file.json();
   return contents as MongoProject[];
 }
 
 export async function fetchTags() {
-  const path = `${dataDir}/${backupPrefix}.tags.json`;
+  const path = `${getDataDir()}/${backupPrefix}.tags.json`;
   const file = Bun.file(path);
   const contents = await file.json();
   return contents as MongoTag[];
 }
 
-export async function fetchAllSnapshotsByYear() {
+export async function fetchAllSnapshots(dataDir: string) {
   const path = `${dataDir}/${backupPrefix}.snapshots.json`;
   const file = Bun.file(path);
   const contents = await file.json();
   return contents as MongoSnapshot[];
 }
 
-export async function fetchSnapshotsByYear(year: number) {
-  const snapshots = await fetchAllSnapshotsByYear();
-  return snapshots.filter((snapshot) => snapshot.year === year);
-}
-
 export async function fetchHeroes() {
-  const path = `${dataDir}/${backupPrefix}.heroes.json`;
+  const path = `${getDataDir()}/${backupPrefix}.heroes.json`;
   const file = Bun.file(path);
   const contents = await file.json();
   return contents as Hero[];
